@@ -10,9 +10,32 @@ var $builtinmodule = function(name) {
     $loc.__init__ = new Sk.builtin.func(function(self, address) {
     });
 
-    $loc.reset_simulator = new Sk.builtin.func(function(self, command) {
+    $loc.reset_simulator = new Sk.builtin.func(function(self) {
       simPanel.resetSim(false);
     });
+
+    $loc.write_to_json_file = new Sk.builtin.func(function(self, filename, content, pretty=Sk.builtin.bool(false)) {
+      const js_content = Sk.ffi.remapToJs(content);
+      const json_content = JSON.stringify(js_content, null, pretty.v ? 2 : 0);
+      const b64_content = btoa(json_content);
+
+      var hiddenElement = document.createElement('a');
+      hiddenElement.href = 'data:application/octet-stream;base64,' + b64_content;
+      hiddenElement.target = '_blank';
+      hiddenElement.download = filename.v;
+      hiddenElement.dispatchEvent(new MouseEvent('click'));
+    });
+
+    $loc.write_to_binary_file = new Sk.builtin.func(function(self, filename, content) {
+      const b64_content = content.toBase64();
+
+      var hiddenElement = document.createElement('a');
+      hiddenElement.href = 'data:application/octet-stream;base64,' + b64_content;
+      hiddenElement.target = '_blank';
+      hiddenElement.download = filename.v;
+      hiddenElement.dispatchEvent(new MouseEvent('click'));
+    });
+
   }, 'System', []);
 
   mod.Motor = Sk.misceval.buildClass(mod, function($gbl, $loc) {
@@ -411,6 +434,33 @@ var $builtinmodule = function(name) {
       }
       return Sk.ffi.remapToPy(results);
     });
+
+    $loc.findBlobsHsv = new Sk.builtin.func(function(self, hsv, threshold, pixels_threshold) {
+      let resultsObj = self.sensor.findBlobsHsv(Sk.ffi.remapToJs(hsv), Sk.ffi.remapToJs(threshold), pixels_threshold.v);
+      let results = [];
+      for (let result of resultsObj) {
+        results.push([
+          result.pixels,
+          result.cx,
+          result.cy,
+          result.x,
+          result.y,
+          result.w,
+          result.h
+        ]);
+      }
+      return Sk.ffi.remapToPy(results);
+    });
+
+    $loc.img2bin = new Sk.builtin.func(function(self, img, type) {
+      let resultsObj = self.sensor.img2bin(Sk.ffi.remapToJs(img), type.v);
+      return resultsObj;
+    });    
+
+    $loc.crop = new Sk.builtin.func(function(self, img, startX, startY, w, h, channels) {
+      let resultsObj = self.sensor.crop(Sk.ffi.remapToJs(img), startX.v, startY.v, w.v, h.v, channels.v);
+      return Sk.ffi.remapToPy(resultsObj);
+    });    
 
   }, 'CameraSensor', []);
 

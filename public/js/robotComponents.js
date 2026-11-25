@@ -3318,7 +3318,48 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return self.hsvArray;
   };
 
-  this.findBlobs = function(thresholds, pixelsThreshold) {
+  this.img2bin = function(img, type='rgb') {
+    const height = img.length;
+    const width = img[0].length;
+    const channels = 3;
+    const bin = new Uint8Array(width * height * channels);
+
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (type == 'hsv') {
+          bin[y * width * channels + x * channels + 0] = img[y][x][0] / 2;
+          bin[y * width * channels + x * channels + 1] = img[y][x][1];
+          bin[y * width * channels + x * channels + 2] = img[y][x][2];
+        } else {
+          for (let c=0; c<channels; c++) {
+            bin[y * width * channels + x * channels + c] = img[y][x][c];
+          }
+        }
+      }
+    }
+    
+    return bin;
+  };
+
+  this.crop = function(img, startX, startY, w, h, channels) {
+    const out = [];
+
+    for (let y=0; y<h; y++) {
+      let row = [];
+      for (let x=0; x<w; x++) {
+        let pixel = [];
+        for (let c=0; c<channels; c++) {
+          pixel.push(img[y + startY][x + startX][c]);
+        }
+        row.push(pixel);
+      }
+      out.push(row);
+    }
+
+    return out;
+  }
+
+  this.findBlobsHsv = function(hsvImg, thresholds, pixelsThreshold) {
     function combineBlobsList(blobsList) {
       let keys = Object.keys(blobsList).map(x=>parseInt(x)).sort();
 
@@ -3357,16 +3398,15 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
       return false;
     }
 
-    // generate hsv if needed
-    if (self.hsvExpired) {
-      self.genHSV();
-    }
+    // Img dimensions
+    let height = hsvImg.length;
+    let width = hsvImg[0].length;
 
     // array to record pixel groupings
     let groupings = [];
-    for (let y=0; y<self.options.sensorResolution-1; y++) {
+    for (let y=0; y<height; y++) {
       let row = [];
-      for (let x=0; x<self.options.sensorResolution; x++) {
+      for (let x=0; x<width; x++) {
         row.push(0);
       }
       groupings.push(row);
@@ -3375,9 +3415,9 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     // check if pixel within threshold
     let blobsList = {};
     let next_group = 1;
-    for (let y=0; y<self.options.sensorResolution-1; y++) {
-      for (let x=0; x<self.options.sensorResolution; x++) {
-        if (withinThresholdsHSV(self.hsvArray[y][x], thresholds)) {
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (withinThresholdsHSV(hsvImg[y][x], thresholds)) {
           let left = 0;
           let top = 0;
           if (x != 0) {
@@ -3412,15 +3452,15 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
         count: 0,
         sumX: 0,
         sumY: 0,
-        minX: self.options.sensorResolution - 1,
+        minX: width - 1,
         maxX: 0,
-        minY: self.options.sensorResolution - 1,
+        minY: height - 1,
         maxY: 0
       })
     }
 
-    for (let y=0; y<self.options.sensorResolution-1; y++) {
-      for (let x=0; x<self.options.sensorResolution; x++) {
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
         for (let blob of blobs) {
           if (blob.groups.includes(groupings[y][x])) {
             blob.count++;
@@ -3466,6 +3506,15 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     results.sort(cmp);
 
     return results;
+  }
+
+  this.findBlobs = function(thresholds, pixelsThreshold) {
+    // generate hsv if needed
+    if (self.hsvExpired) {
+      self.genHSV();
+    }
+
+    return self.findBlobsHsv(self.hsvArray, thresholds, pixelsThreshold);
   };
 
   this.init();
