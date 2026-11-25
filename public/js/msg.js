@@ -1532,7 +1532,7 @@ let MSGS = {
     ko: '[카메라 센서] RGB 값 가져오기 | ',
   },
   '#blk-camera_get_rgb_tooltip#': {
-    en: 'You must run the capture image block first',
+    en: 'You must run the capture image block first. Returns a 100 x 100 x 3 array of RGB values.',
     pt: 'Você deve executar o bloco de captura de imagem primeiro',
     it: 'È necessario eseguire prima il blocco di acquisizione dell\'immagine',
     ko: '사진 찍기 블록을 먼저 실행해야 합니다.',
@@ -1544,7 +1544,7 @@ let MSGS = {
     ko: '[카메라 센서] HSV 값 가져오기 | ',
   },
   '#blk-camera_get_hsv_tooltip#': {
-    en: 'You must run the capture image block first',
+    en: 'You must run the capture image block first. Returns a 100 x 100 x 3 array of HSV values.',
     pt: 'Você deve executar o bloco de captura de imagem primeiro',
     it: 'È necessario eseguire prima il blocco di acquisizione dell\'immagine',
   },
