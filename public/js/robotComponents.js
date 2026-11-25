@@ -3999,3 +3999,145 @@ function WheelOmni(scene, parent, pos, rot, port, options) {
 
   this.init();
 }
+
+// Spot Light
+function SpotLight(scene, parent, pos, rot, port, options) {
+  var self = this;
+
+  this.type = 'SpotLight';
+  this.port = port;
+  this.options = null;
+
+  this.position = new BABYLON.Vector3(pos[0], pos[1], pos[2]);
+  this.rotation = new BABYLON.Vector3(rot[0], rot[1], rot[2]);
+
+  // Used in Python
+  this.modes = {
+    STOP: 1,
+    RUN: 2,
+    RUN_TO_POS: 3,
+    RUN_TIL_TIME: 4
+  };
+  this.mode = this.modes.STOP;
+
+  this.state = '';
+  this.states = {
+    RUNNING: 'running',
+    RAMPING: 'ramping',
+    HOLDING: 'holding',
+    OVERLOADED: 'overloaded',
+    STATE_STALLED: 'stalled',
+    NONE: ''
+  };
+
+  this.speed_sp = 0;
+
+  this.runTimed = function() {
+    self.mode = self.modes.RUN_TIL_TIME;
+    self.state = self.states.RUNNING;
+  };
+
+  this.runToPosition = function() {
+    self.mode = self.modes.RUN_TO_POS;
+    self.state = self.states.RUNNING;
+  };
+
+  this.runForever = function() {
+    self.mode = self.modes.RUN;
+    self.state = self.states.RUNNING;
+  };
+
+  this.stop = function() {
+    self.mode = self.modes.STOP;
+    self.setPower(0);
+    self.state = self.states.HOLDING;
+  };
+
+  this.reset = function() {
+    self.setPower(0);
+    self.mode = self.modes.STOP;
+    self.state = self.states.HOLDING;
+  };
+
+  // Used in JS
+  this.init = function() {
+    self.setOptions(options);
+
+    var bodyMat = babylon.getMaterial(scene, '333333');
+
+    let bodyOptions = {
+      height: 2,
+      width: 2,
+      depth: 3
+    };
+    var body = BABYLON.MeshBuilder.CreateBox('spotLightBody', bodyOptions, scene);
+    self.body = body;
+    body.component = self;
+    body.material = bodyMat;
+    scene.shadowGenerator.addShadowCaster(body);
+
+    body.position.z -= 1.50001;
+    body.physicsImpostor = new BABYLON.PhysicsImpostor(
+      body,
+      BABYLON.PhysicsImpostor.BoxImpostor,
+      {
+        mass: 0
+      },
+      scene
+    );
+    body.parent = parent;
+
+    body.position = self.position;
+    body.rotate(BABYLON.Axis.X, self.rotation.x, BABYLON.Space.LOCAL)
+    body.rotate(BABYLON.Axis.Y, self.rotation.y, BABYLON.Space.LOCAL)
+    body.rotate(BABYLON.Axis.Z, self.rotation.z, BABYLON.Space.LOCAL)
+
+    var eyeMat = babylon.getMaterial(scene, 'FFFFFF');
+    self.eye = new BABYLON.MeshBuilder.CreateSphere('directionalLightEye', {diameterX: 1, diameterY: 1, diameterZ: 0.6, segments: 3}, scene);
+    self.eye.material = eyeMat;
+    self.eye.position.z = 1.5;
+    self.eye.parent = body;
+
+    self.spotLight = new BABYLON.SpotLight('spotLight', self.eye.position, new BABYLON.Vector3(0, 0, 1), self.options.fov * Math.PI / 180, self.options.decay, scene);
+    self.spotLight.diffuse = BABYLON.Color4.FromHexString(self.options.color);
+    self.spotLight.parent = body;
+  };
+
+  this.setOptions = function(options) {
+    self.options = {
+      fov: 60,
+      decay: 2,
+      color: '#FFFFFFFF'
+    };
+
+    for (let name in options) {
+      if (typeof self.options[name] == 'undefined') {
+        console.log('Unrecognized option: ' + name);
+      } else {
+        self.options[name] = options[name];
+      }
+    }
+  };
+
+  this.render = function(delta) {
+    if (self.mode == self.modes.RUN) {
+      self.setPower(self.speed_sp / 1050);
+    } else if (self.mode == self.modes.RUN_TIL_TIME) {
+      self.setPower(self.speed_sp / 1050);
+      if (Date.now() > self.time_target) {
+        self.stop();
+      }
+    } else if (self.mode == self.modes.RUN_TO_POS) {
+      self.setPower(self.speed_sp / 1050);
+    }
+  };
+
+  this.setPower = function(fraction) {
+    if (fraction > 1) {
+      fraction = 1;
+    }
+    self.spotLight.intensity = fraction;
+  };
+
+  this.init();
+}

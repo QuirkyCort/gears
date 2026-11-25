@@ -658,6 +658,11 @@ var simPanel = new function() {
           motor.port + ': ' + i18n.get('#sim-magnet#'),
           [i18n.get('#sim-magnet_power#')]
           );
+      } else if (motor.type == 'SpotLight') {
+        tmp = genDiv(
+          motor.port + ': ' + i18n.get('#sim-spotlight#'),
+          [i18n.get('#sim-spotlight_power#')]
+          );
       } else if (motor.type == 'WheelActuator') {
         tmp = genDiv(
           motor.port + ': ' + i18n.get('#sim-wheel#'),
@@ -722,6 +727,8 @@ var simPanel = new function() {
         sensor[1][0].text(Math.round(sensor[0].position));
       } else if (sensor[0].type == 'MagnetActuator') {
         sensor[1][0].text(Math.round(sensor[0].power * 100 / sensor[0].options.maxPower));
+      } else if (sensor[0].type == 'SpotLight') {
+        sensor[1][0].text(Math.round(sensor[0].spotLight.intensity * 100));
       }
     });
   };

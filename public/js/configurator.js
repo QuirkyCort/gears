@@ -1229,6 +1229,63 @@ var configurator = new function() {
       ]
     },
     {
+      name: 'SpotLight',
+      category: 'Actuators',
+      defaultConfig: {
+        type: 'SpotLight',
+        position: [0, 5, 0],
+        rotation: [0, 0, 0],
+        options: {
+          fov: 60,
+          decay: 2,
+          color: '#FFFFFFFF',
+        }
+      },
+      optionsConfigurations: [
+        {
+          option: 'position',
+          type: 'vectors',
+          min: '-20',
+          max: '20',
+          step: '1',
+          reset: true
+        },
+        {
+          option: 'rotation',
+          type: 'vectors',
+          min: '-180',
+          max: '180',
+          step: '5',
+          deg2rad: true,
+          reset: true
+        },
+        {
+          option: 'fov',
+          type: 'slider',
+          min: '1',
+          max: '180',
+          step: '1',
+          reset: true,
+          help: 'Angle of the spotlight cone in degrees'
+        },
+        {
+          option: 'decay',
+          type: 'slider',
+          min: '1',
+          max: '50',
+          step: '1',
+          reset: true,
+          help: 'The rate at which the light intensity decreases with distance. A higher value means the light will fade faster.'
+        },
+        {
+          option: 'color',
+          type: 'color',
+          help: 'Color in hex. Opacity has no effect on the light.',
+          reset: true
+        },
+      ]
+    },
+    {
       name: 'WheelPassive',
       category: 'Others',
       defaultConfig: {
@@ -1919,7 +1976,7 @@ var configurator = new function() {
   // Load robot into components window
   this.loadIntoComponentsWindow = function(options) {
     let PORT_LETTERS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    let ACTUATORS = ['MagnetActuator', 'ArmActuator', 'SwivelActuator', 'LinearActuator', 'PaintballLauncherActuator','WheelActuator', 'WheelOmniActuator'];
+    let ACTUATORS = ['MagnetActuator', 'ArmActuator', 'SwivelActuator', 'LinearActuator', 'PaintballLauncherActuator','WheelActuator', 'WheelOmniActuator', , 'SpotLight'];
     let DUMB_BLOCKS = ['Box', 'Cylinder', 'Sphere', 'WheelPassive'];
     let motorCount = options.wheels ? 2 : 0;
     let sensorCount = 0;
@@ -2029,6 +2086,8 @@ var configurator = new function() {
         ports += '<li>#robot-port# ' + PORT_LETTERS[i] + ' : #robot-wheel#</li>';
       } else if (motor.type == 'WheelOmniActuator') {
         ports += '<li>#robot-port# ' + PORT_LETTERS[i] + ' : #robot-wheelOmni#</li>';
+      } else if (motor.type == 'SpotLight') {
+        ports += '<li>#robot-port# ' + PORT_LETTERS[i] + ' : #robot-spotlight#</li>';
       }
       i++;
     }

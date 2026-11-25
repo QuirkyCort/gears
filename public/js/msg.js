@@ -2845,6 +2845,12 @@ let MSGS = {
     it: 'Potenza del magnete (%)',
     ko: '자석 세기(%)',
   },
+  '#sim-spotlight#': {
+    en: 'Spotlight',
+  },
+  '#sim-spotlight_power#': {
+    en: 'Spotlight Power (%)',
+  },
   '#sim-right_motor#': {
     en: 'Right Motor',
     fr: 'Moteur droit',

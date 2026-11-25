@@ -80,6 +80,9 @@ i18n.append({
     nl: 'Paintball kanon',
     he: 'משגר פיינטבול',
   },
+  '#robot-spotlight#': {
+    en: 'Spotlight',
+  },
   '#robot-sensors#': {
     en: 'Sensors',
     fr: 'Capteurs',

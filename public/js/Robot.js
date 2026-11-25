@@ -403,6 +403,14 @@ function Robot() {
           componentConfig.position,
           componentConfig.rotation,
           componentConfig.options);
+      } else if (componentConfig.type == 'SpotLight') {
+        component = new SpotLight(
+          self.scene,
+          parent,
+          componentConfig.position,
+          componentConfig.rotation,
+          'out' + PORT_LETTERS[(++self.motorCount)],
+          componentConfig.options);
       } else if (componentConfig.type == 'MagnetActuator') {
         component = new MagnetActuator(
           self.scene,
