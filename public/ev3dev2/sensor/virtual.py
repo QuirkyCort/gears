@@ -152,6 +152,9 @@ class CameraSensor:
   def get_hsv(self):
     return self.sensor.getHSV()
 
+  def get_yuv(self):
+    return self.sensor.getYUV()
+
   def find_blobs(self, thresholds, pixels_threshold=10):
     return self.sensor.findBlobs(thresholds, pixels_threshold)
 

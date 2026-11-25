@@ -418,6 +418,10 @@ var $builtinmodule = function(name) {
       return Sk.ffi.remapToPy(self.sensor.getHSV());
     });
 
+    $loc.getYUV = new Sk.builtin.func(function(self) {
+      return Sk.ffi.remapToPy(self.sensor.getYUV());
+    });
+
     $loc.findBlobs = new Sk.builtin.func(function(self, threshold, pixels_threshold) {
       let resultsObj = self.sensor.findBlobs(Sk.ffi.remapToJs(threshold), pixels_threshold.v);
       let results = [];

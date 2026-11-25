@@ -19,6 +19,20 @@ Colors = {
     'Brown',
   ],
 
+  toYUV: function(rgb) {
+    var yuv = [0, 0, 0];
+
+    yuv[0] = rgb[0] *  .299000 + rgb[1] *  .587000 + rgb[2] *  .114000
+    yuv[1] = rgb[0] * -.168736 + rgb[1] * -.331264 + rgb[2] *  .500000 + 128
+    yuv[2] = rgb[0] *  .500000 + rgb[1] * -.418688 + rgb[2] * -.081312 + 128
+    
+    for (let i=0; i<3; i++) {
+      yuv[i] = Math.round(Math.max(Math.min(yuv[i], 255), 0));
+    }
+
+    return yuv;
+  },
+
   toHSV: function(rgb) {
     var hsv = [0, 0, 0];
     var normRgb = [0, 0, 0]
@@ -3228,16 +3242,21 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     self.pixels = new Uint8Array(self.options.sensorResolution ** 2 * 4);
     self.rgbArray = [];
     self.hsvArray = [];
+    self.yuvArray = [];
     self.hsvExpired = true;
+    self.yuvExpired = true;
     for (let y=0; y<self.options.sensorResolution; y++) {
       let rgbRow = [];
       let hsvRow = [];
+      let yuvRow = [];
       for (let x=0; x<self.options.sensorResolution; x++) {
         rgbRow.push([0,0,0]);
         hsvRow.push([0,0,0]);
+        yuvRow.push([0,0,0]);
       }
       self.rgbArray.push(rgbRow);
       self.hsvArray.push(hsvRow);
+      self.yuvArray.push(yuvRow);
     }
   };
 
@@ -3293,6 +3312,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     }
 
     self.hsvExpired = true;
+    self.yuvExpired = true;
   };
 
   this.genHSV = function() {
@@ -3307,6 +3327,18 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     self.hsvExpired = false;
   };
 
+  this.genYUV = function() {
+    for (let y=0; y<self.options.sensorResolution; y++) {
+      for (let x=0; x<self.options.sensorResolution; x++) {
+        let yuv = Colors.toYUV(self.rgbArray[y][x]);
+        for (let c=0; c<3; c++) {
+          self.yuvArray[y][x][c] = yuv[c];
+        }
+      }
+    }
+    self.yuvExpired = false;
+  };
+
   this.getRGB = function() {
     return self.rgbArray;
   };
@@ -3316,6 +3348,13 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
       self.genHSV();
     }
     return self.hsvArray;
+  };
+
+  this.getYUV = function() {
+    if (self.yuvExpired) {
+      self.genYUV();
+    }
+    return self.yuvArray;
   };
 
   this.img2bin = function(img, type='rgb') {
