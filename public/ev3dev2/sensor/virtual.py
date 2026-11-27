@@ -158,8 +158,14 @@ class CameraSensor:
   def find_blobs(self, thresholds, pixels_threshold=10):
     return self.sensor.findBlobs(thresholds, pixels_threshold)
 
-  def find_blobs_from_hsv(self, hsv_img, thresholds, pixels_threshold=10):
-    return self.sensor.findBlobsHsv(hsv_img, thresholds, pixels_threshold)
+  def find_blobs_3(self, img, thresholds, pixels_threshold=10):
+    return self.sensor.findBlobs3(img, thresholds, pixels_threshold)
+
+  def find_blobs_BW(self, img, pixels_threshold=10):
+    return self.sensor.findBlobsBW(img, pixels_threshold)
+
+  def threshold3(self, img, thresholds):
+    return self.sensor.threshold3(img, thresholds)
 
   def crop(self, img, x, y, width, height, channels=3):
     return self.sensor.crop(img, x, y, width, height, channels)

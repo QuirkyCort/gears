@@ -439,8 +439,32 @@ var $builtinmodule = function(name) {
       return Sk.ffi.remapToPy(results);
     });
 
-    $loc.findBlobsHsv = new Sk.builtin.func(function(self, hsv, threshold, pixels_threshold) {
-      let resultsObj = self.sensor.findBlobsHsv(Sk.ffi.remapToJs(hsv), Sk.ffi.remapToJs(threshold), pixels_threshold.v);
+    $loc.threshold3 = new Sk.builtin.func(function(self, img, threshold) {
+      let resultsObj = self.sensor.threshold3(Sk.ffi.remapToJs(img), Sk.ffi.remapToJs(threshold));
+      
+
+      return Sk.ffi.remapToPy(resultsObj);
+    });
+
+    $loc.findBlobsBW = new Sk.builtin.func(function(self, img, pixels_threshold) {
+      let resultsObj = self.sensor.findBlobsBW(Sk.ffi.remapToJs(img), pixels_threshold.v);
+      let results = [];
+      for (let result of resultsObj) {
+        results.push([
+          result.pixels,
+          result.cx,
+          result.cy,
+          result.x,
+          result.y,
+          result.w,
+          result.h
+        ]);
+      }
+      return Sk.ffi.remapToPy(results);
+    });
+
+    $loc.findBlobs3 = new Sk.builtin.func(function(self, img, threshold, pixels_threshold) {
+      let resultsObj = self.sensor.findBlobs3(Sk.ffi.remapToJs(img), Sk.ffi.remapToJs(threshold), pixels_threshold.v);
       let results = [];
       for (let result of resultsObj) {
         results.push([

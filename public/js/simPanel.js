@@ -585,14 +585,16 @@ var simPanel = new function() {
             '<div class="sensorType">' + sensor.port + ': ' + i18n.get('#sim-camera#') + '</div>' +
             '<table class="sensorValues">' +
               '<tr><td class="sensorValueName">' +
-                '<button class="showRttView">' + i18n.get('#sim-show#') + '</button><button class="hideRttView">' + i18n.get('#sim-hide#') + '</button>' +
+                '<button class="showRttView">' + i18n.get('#sim-show#') + '</button><button class="hideRttView">' + i18n.get('#sim-hide#') + '</button><button class="save">' + i18n.get('#sim-save#') + '</button>' +
               '</td></tr>' +
             '</table>' +
           '</div>'
         );
         let clickHandler = function(type, port) {
           return function() {
-            if (type == 'show') {
+            if (type == 'save') {
+              robot.getComponentByPort(port).saveImage('rgb');
+            } else if (type == 'show') {
               babylon.rttViewMat.diffuseTexture = robot.getComponentByPort(port).renderTarget;
               babylon.rttView.setEnabled(true);
             } else {
@@ -603,6 +605,7 @@ var simPanel = new function() {
 
         tmp.find('.showRttView').click(clickHandler('show', sensor.port));
         tmp.find('.hideRttView').click(clickHandler('hide', sensor.port));
+        tmp.find('.save').click(clickHandler('save', sensor.port));
       } else {
         console.log(sensor);
       }

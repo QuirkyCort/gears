@@ -1548,6 +1548,12 @@ let MSGS = {
     pt: 'Você deve executar o bloco de captura de imagem primeiro',
     it: 'È necessario eseguire prima il blocco di acquisizione dell\'immagine',
   },
+  '#blk-camera_get_yuv#': {
+    en: 'get YUV values from camera',
+  },
+  '#blk-camera_get_yuv_tooltip#': {
+    en: 'You must run the capture image block first. Returns a 100 x 100 x 3 array of YUV values.',
+  },
   '#blk-camera_find_blobs#': {
     en: 'find blobs from camera',
     pt: 'localizar bolhas na câmera',
@@ -1555,7 +1561,7 @@ let MSGS = {
     ko: '[카메라 센서] 블롭(Blob) 찾기 | ',
   },
   '#blk-camera_find_blobs_tooltip#': {
-    en: 'You must run the capture image block first. Inputs are min/max for HSV. Blobs with less than the specified number of pixels will be filtered out.',
+    en: 'You must run the capture image block first. Inputs are min/max for HSV. Blobs with less than the specified number of pixels will be filtered out. Returns a list of blobs, each blob is a list of [pixels, centroidX, centroidY, x, y, width, height].',
     pt: 'Você deve executar o bloco de captura de imagem primeiro. As entradas são min/max para HSV. Os blocos com menos do que o número especificado de pixels serão filtrados.',
     it: 'È necessario eseguire prima il blocco cattura immagine. Gli input sono min/max per HSV. I blob con un numero di pixel inferiore a quello specificato vengono filtrati.',
     ko: '[카메라 센서] 사진 찍기 블록을 먼저 실행해야 합니다. 입력은 HSV의 최소/최대값입니다. 지정된 픽셀 수보다 적은 블롭은 필터링됩니다.',
@@ -1589,6 +1595,21 @@ let MSGS = {
     pt: 'pixels',
     it: 'pixels',
     ko: '픽셀',
+  },
+  '#blk-camera_find_blobs_3_tooltip#': {
+    en: 'Works like the other find blob, but requires an image input. You can use any type of 3 channels image (RGB, HSV, YUV).',
+  },
+  '#blk-with_image#': {
+    en: 'with image',
+  },
+  '#blk-matching_1#': {
+    en: 'matching 1:',
+  },
+  '#blk-2#': {
+    en: '2:',
+  },
+  '#blk-3#': {
+    en: '3:',
   },
   '#blk-tw_fwd#': {
     en: 'Move Forward',

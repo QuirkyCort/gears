@@ -780,6 +780,14 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
+    'camera_get_yuv': function(block) {
+      var dropdown_port = block.getFieldValue('port');
+      dropdown_port = self.getPort(dropdown_port, 'CameraSensor');
+
+      var code = 'camera_sensor_in' + dropdown_port + '.get_yuv()';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
     'camera_find_blobs': function(block) {
       var dropdown_port = block.getFieldValue('port');
       var minH = Blockly.Python.valueToCode(block, 'minH', Blockly.Python.ORDER_ATOMIC);
@@ -792,6 +800,22 @@ var ev3dev2_generator = new function() {
       dropdown_port = self.getPort(dropdown_port, 'CameraSensor');
 
       var code = 'camera_sensor_in' + dropdown_port + '.find_blobs((' + minH + ', ' + maxH + ', ' + minS + ', ' + maxS + ', ' + minV + ', ' + maxV + '), ' + pixels_threshold + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
+    'camera_find_blobs_3': function(block) {
+      var dropdown_port = block.getFieldValue('port');
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var min1 = Blockly.Python.valueToCode(block, 'min1', Blockly.Python.ORDER_ATOMIC);
+      var max1 = Blockly.Python.valueToCode(block, 'max1', Blockly.Python.ORDER_ATOMIC);
+      var min2 = Blockly.Python.valueToCode(block, 'min2', Blockly.Python.ORDER_ATOMIC);
+      var max2 = Blockly.Python.valueToCode(block, 'max2', Blockly.Python.ORDER_ATOMIC);
+      var min3 = Blockly.Python.valueToCode(block, 'min3', Blockly.Python.ORDER_ATOMIC);
+      var max3 = Blockly.Python.valueToCode(block, 'max3', Blockly.Python.ORDER_ATOMIC);
+      var pixels_threshold = Blockly.Python.valueToCode(block, 'pixels_threshold', Blockly.Python.ORDER_ATOMIC);
+      dropdown_port = self.getPort(dropdown_port, 'CameraSensor');
+
+      var code = 'camera_sensor_in' + dropdown_port + '.find_blobs_3(' + img + ', (' + min1 + ', ' + max1 + ', ' + min2 + ', ' + max2 + ', ' + min3 + ', ' + max3 + '), ' + pixels_threshold + ')';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 

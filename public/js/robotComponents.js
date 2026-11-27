@@ -3361,11 +3361,19 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     const height = img.length;
     const width = img[0].length;
     const channels = 3;
-    const bin = new Uint8Array(width * height * channels);
+    let bin;
+    
+    if (type == 'gray') {
+      bin = new Uint8Array(width * height);
+    } else {
+      bin = new Uint8Array(width * height * channels);
+    }
 
     for (let y=0; y<height; y++) {
       for (let x=0; x<width; x++) {
-        if (type == 'hsv') {
+        if (type == 'gray') {
+          bin[y * width + x] = img[y][x];
+        } else if (type == 'hsv') {
           bin[y * width * channels + x * channels + 0] = img[y][x][0] / 2;
           bin[y * width * channels + x * channels + 1] = img[y][x][1];
           bin[y * width * channels + x * channels + 2] = img[y][x][2];
@@ -3398,9 +3406,53 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return out;
   }
 
-  this.findBlobsHsv = function(hsvImg, thresholds, pixelsThreshold) {
+  this.threshold3 = function(img, thresholds) {
+    // Img dimensions
+    let height = img.length;
+    let width = img[0].length;
+
+    // bw array for thresholded image
+    let outImg = []
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        row.push(0);
+      }
+      outImg.push(row);
+    }
+
+    // check if pixel within threshold
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (
+          img[y][x][0] >= thresholds[0] &&
+          img[y][x][0] <= thresholds[1] &&
+          img[y][x][1] >= thresholds[2] &&
+          img[y][x][1] <= thresholds[3] &&
+          img[y][x][2] >= thresholds[4] &&
+          img[y][x][2] <= thresholds[5]
+        ) {
+          outImg[y][x] = 255;
+        }
+      }
+    }
+
+    return outImg;
+  }
+
+  this.findBlobsBW = function(img, pixelsThreshold) {
     function combineBlobsList(blobsList) {
       let keys = Object.keys(blobsList).map(x=>parseInt(x)).sort();
+
+      function cmp(a, b) {
+          if (a < b) {
+              return -1;
+          } else if (a > b) {
+              return 1;
+          }
+          return 0;
+      }
+      keys.sort(cmp);
 
       for (let i=keys.length-1; i>0; i--) {
         let key = keys[i];
@@ -3422,24 +3474,9 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
       }
     }
 
-    function withinThresholdsHSV(pixel, thresholds) {
-      if (
-        pixel[0] >= thresholds[0] &&
-        pixel[0] <= thresholds[1] &&
-        pixel[1] >= thresholds[2] &&
-        pixel[1] <= thresholds[3] &&
-        pixel[2] >= thresholds[4] &&
-        pixel[2] <= thresholds[5]
-      ) {
-        return true;
-      }
-
-      return false;
-    }
-
     // Img dimensions
-    let height = hsvImg.length;
-    let width = hsvImg[0].length;
+    let height = img.length;
+    let width = img[0].length;
 
     // array to record pixel groupings
     let groupings = [];
@@ -3456,7 +3493,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     let next_group = 1;
     for (let y=0; y<height; y++) {
       for (let x=0; x<width; x++) {
-        if (withinThresholdsHSV(hsvImg[y][x], thresholds)) {
+        if (img[y][x] === 255) {
           let left = 0;
           let top = 0;
           if (x != 0) {
@@ -3479,6 +3516,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
         }
       }
     }
+    // console.log(blobsList);
 
     // combine blobs list
     combineBlobsList(blobsList);
@@ -3547,14 +3585,33 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return results;
   }
 
+  this.findBlobs3 = function(img, thresholds, pixelsThreshold) {
+    let thresholdedImg = self.threshold3(img, thresholds);
+
+    return self.findBlobsBW(thresholdedImg, pixelsThreshold);
+  }
+
   this.findBlobs = function(thresholds, pixelsThreshold) {
     // generate hsv if needed
     if (self.hsvExpired) {
       self.genHSV();
     }
 
-    return self.findBlobsHsv(self.hsvArray, thresholds, pixelsThreshold);
+    return self.findBlobsHSV(self.hsvArray, thresholds, pixelsThreshold);
   };
+
+  this.saveImage = function(type) {
+    self.captureImage();
+    if (type == 'rgb') {
+      let bin = self.img2bin(self.rgbArray, 'rgb');
+      let blob = new Blob([bin], {type: 'application/octet-stream'});
+      let url = URL.createObjectURL(blob);
+      let a = document.createElement('a');
+      a.href = url;
+      a.download = 'cameraSensor_rgb.bin';
+      a.click();
+    }
+  }
 
   this.init();
 }

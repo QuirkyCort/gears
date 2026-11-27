@@ -2674,6 +2674,66 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
+  "type": "camera_get_yuv",
+  "message0": "#blk-camera_get_yuv# #blk-on_port# %1",
+  "args0": [
+    {
+      "type": "field_dropdown",
+      "name": "port",
+      "options": [
+        [
+          "Auto",
+          "AUTO"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "3"
+        ],
+        [
+          "4",
+          "4"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "6",
+          "6"
+        ],
+        [
+          "7",
+          "7"
+        ],
+        [
+          "8",
+          "8"
+        ],
+        [
+          "9",
+          "9"
+        ],
+        [
+          "10",
+          "10"
+        ]
+      ]
+    }
+  ],
+  "output": "Array",
+  "colour": 160,
+  "tooltip": "#blk-camera_get_yuv_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
   "type": "camera_find_blobs",
   "message0": "#blk-camera_find_blobs# #blk-on_port# %1 #blk-matching_H# %2 %3 #blk-S# %4 %5 #blk-V# %6 %7 #blk-and_at_least# %8 #blk-pixels#",
   "args0": [
@@ -2766,6 +2826,105 @@
   "output": "Array",
   "colour": 160,
   "tooltip": "#blk-camera_find_blobs_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
+  "type": "camera_find_blobs_3",
+  "message0": "#blk-camera_find_blobs# #blk-on_port# %1 #blk-with_image# %2 #blk-matching_1# %3 %4 #blk-2# %5 %6 #blk-3# %7 %8 #blk-and_at_least# %9 #blk-pixels#",
+  "args0": [
+    {
+      "type": "field_dropdown",
+      "name": "port",
+      "options": [
+        [
+          "Auto",
+          "AUTO"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "3"
+        ],
+        [
+          "4",
+          "4"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "6",
+          "6"
+        ],
+        [
+          "7",
+          "7"
+        ],
+        [
+          "8",
+          "8"
+        ],
+        [
+          "9",
+          "9"
+        ],
+        [
+          "10",
+          "10"
+        ]
+      ]
+    },
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "input_value",
+      "name": "min1",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "max1",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "min2",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "max2",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "min3",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "max3",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "pixels_threshold",
+      "check": "Number"
+    }
+  ],
+  "output": "Array",
+  "colour": 160,
+  "tooltip": "#blk-camera_find_blobs_3_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
