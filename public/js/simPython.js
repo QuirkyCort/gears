@@ -489,6 +489,16 @@ var $builtinmodule = function(name) {
       return resultsObj;
     });
 
+    $loc.flatten = new Sk.builtin.func(function(self, img) {
+      let resultsObj = self.sensor.flatten(Sk.ffi.remapToJs(img));
+      return Sk.ffi.remapToPy(resultsObj);
+    });
+    
+    $loc.normalize = new Sk.builtin.func(function(self, img, inMin, inMax, outMin, outMax) {
+      let resultsObj = self.sensor.normalize(Sk.ffi.remapToJs(img), inMin.v, inMax.v, outMin.v, outMax.v);
+      return Sk.ffi.remapToPy(resultsObj);
+    });
+    
     $loc.extractChannel = new Sk.builtin.func(function(self, img, channel) {
       let resultsObj = self.sensor.extractChannel(Sk.ffi.remapToJs(img), channel.v);
       return Sk.ffi.remapToPy(resultsObj);

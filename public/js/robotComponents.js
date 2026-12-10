@@ -25,7 +25,7 @@ Colors = {
     yuv[0] = rgb[0] *  .299000 + rgb[1] *  .587000 + rgb[2] *  .114000
     yuv[1] = rgb[0] * -.168736 + rgb[1] * -.331264 + rgb[2] *  .500000 + 128
     yuv[2] = rgb[0] *  .500000 + rgb[1] * -.418688 + rgb[2] * -.081312 + 128
-    
+
     for (let i=0; i<3; i++) {
       yuv[i] = Math.round(Math.max(Math.min(yuv[i], 255), 0));
     }
@@ -3389,7 +3389,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     const width = img[0].length;
     const channels = 3;
     let bin;
-    
+
     if (type == 'gray') {
       bin = new Uint8Array(width * height);
     } else {
@@ -3411,7 +3411,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
         }
       }
     }
-    
+
     return bin;
   };
 
@@ -3427,7 +3427,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
       }
       out.push(row);
     }
-    
+
     return out;
   }
 
@@ -3466,6 +3466,52 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
         row.push(pixel);
       }
       out.push(row);
+    }
+
+    return out;
+  }
+
+  this.flatten = function(img) {
+    const out = [];
+
+    for (let row of img) {
+      for (let pixel of row) {
+        if (Array.isArray(pixel)) {
+          for (let c of pixel) {
+            out.push(c);
+          }
+        } else {
+          out.push(pixel);
+        }
+      }
+    }
+    return out;
+  }
+
+  this.normalize = function(img, inMin, inMax, outMin, outMax) {
+    const out = [];
+    const inRange = inMax - inMin;
+    const outRange = outMax - outMin;
+    const outInRatio = outRange / inRange;
+
+    for (let a of img) {
+      if (Array.isArray(a)) {
+        let row = [];
+        for (let b of a) {
+          if (Array.isArray(b)) {
+            let pixel = []
+            for (let c of b) {
+              pixel.push((c - inMin) * outInRatio + outMin);
+            }
+            row.push(pixel);
+          } else {
+            row.push((b - inMin) * outInRatio + outMin);
+          }
+        }
+        out.push(row);
+      } else {
+        out.push((a - inMin) * outInRatio + outMin);
+      }
     }
 
     return out;

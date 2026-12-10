@@ -182,6 +182,12 @@ class CameraSensor:
   def img2bin(self, img, type):
     return self.sensor.img2bin(img, type)
 
+  def flatten(self, img):
+    return self.sensor.flatten(img)
+
+  def normalize(self, img, inMin, inMax, outMin, outMax):
+    return self.sensor.normalize(img, inMin, inMax, outMin, outMax)
+
 class LidarSensor:
   _DRIVER_NAME = 'virtual-lidar'
 
