@@ -422,6 +422,10 @@ var $builtinmodule = function(name) {
       return Sk.ffi.remapToPy(self.sensor.getYUV());
     });
 
+    $loc.getGray = new Sk.builtin.func(function(self) {
+      return Sk.ffi.remapToPy(self.sensor.getGray());
+    });
+
     $loc.findBlobs = new Sk.builtin.func(function(self, threshold, pixels_threshold) {
       let resultsObj = self.sensor.findBlobs(Sk.ffi.remapToJs(threshold), pixels_threshold.v);
       let results = [];
@@ -483,10 +487,20 @@ var $builtinmodule = function(name) {
     $loc.img2bin = new Sk.builtin.func(function(self, img, type) {
       let resultsObj = self.sensor.img2bin(Sk.ffi.remapToJs(img), type.v);
       return resultsObj;
-    });    
+    });
+
+    $loc.extractChannel = new Sk.builtin.func(function(self, img, channel) {
+      let resultsObj = self.sensor.extractChannel(Sk.ffi.remapToJs(img), channel.v);
+      return Sk.ffi.remapToPy(resultsObj);
+    });
 
     $loc.crop = new Sk.builtin.func(function(self, img, startX, startY, w, h, channels) {
       let resultsObj = self.sensor.crop(Sk.ffi.remapToJs(img), startX.v, startY.v, w.v, h.v, channels.v);
+      return Sk.ffi.remapToPy(resultsObj);
+    });    
+
+    $loc.scaleNN = new Sk.builtin.func(function(self, img, outW, outH, channels) {
+      let resultsObj = self.sensor.scaleNN(Sk.ffi.remapToJs(img), outW.v, outH.v, channels.v);
       return Sk.ffi.remapToPy(resultsObj);
     });    
 

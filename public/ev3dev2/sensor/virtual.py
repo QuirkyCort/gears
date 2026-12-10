@@ -155,6 +155,9 @@ class CameraSensor:
   def get_yuv(self):
     return self.sensor.getYUV()
 
+  def get_gray(self):
+    return self.sensor.getGray()
+
   def find_blobs(self, thresholds, pixels_threshold=10):
     return self.sensor.findBlobs(thresholds, pixels_threshold)
 
@@ -167,8 +170,14 @@ class CameraSensor:
   def threshold3(self, img, thresholds):
     return self.sensor.threshold3(img, thresholds)
 
+  def extract_channel(self, img, channel):
+    return self.sensor.extractChannel(img, channel)
+
   def crop(self, img, x, y, width, height, channels=3):
     return self.sensor.crop(img, x, y, width, height, channels)
+
+  def scale_NN(self, img, outW, outH, channels):
+    return self.sensor.scaleNN(img, outW, outH, channels)
 
   def img2bin(self, img, type):
     return self.sensor.img2bin(img, type)

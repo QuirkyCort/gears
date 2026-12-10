@@ -33,6 +33,10 @@ Colors = {
     return yuv;
   },
 
+  toGray: function(rgb) {
+    return rgb[0] * .299 + rgb[1] * .587 + rgb[2] * .114;
+  },
+
   toHSV: function(rgb) {
     var hsv = [0, 0, 0];
     var normRgb = [0, 0, 0]
@@ -3243,20 +3247,25 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     self.rgbArray = [];
     self.hsvArray = [];
     self.yuvArray = [];
+    self.grayArray = [];
     self.hsvExpired = true;
     self.yuvExpired = true;
+    self.grayExpired = true;
     for (let y=0; y<self.options.sensorResolution; y++) {
       let rgbRow = [];
       let hsvRow = [];
       let yuvRow = [];
+      let grayRow = [];
       for (let x=0; x<self.options.sensorResolution; x++) {
         rgbRow.push([0,0,0]);
         hsvRow.push([0,0,0]);
         yuvRow.push([0,0,0]);
+        grayRow.push(0);
       }
       self.rgbArray.push(rgbRow);
       self.hsvArray.push(hsvRow);
       self.yuvArray.push(yuvRow);
+      self.grayArray.push(grayRow);
     }
   };
 
@@ -3313,6 +3322,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
 
     self.hsvExpired = true;
     self.yuvExpired = true;
+    self.grayExpired = true;
   };
 
   this.genHSV = function() {
@@ -3339,6 +3349,16 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     self.yuvExpired = false;
   };
 
+  this.genGray = function() {
+    for (let y=0; y<self.options.sensorResolution; y++) {
+      for (let x=0; x<self.options.sensorResolution; x++) {
+        let gray = Colors.toGray(self.rgbArray[y][x]);
+        self.grayArray[y][x] = gray;
+      }
+    }
+    self.grayExpired = false;
+  }
+
   this.getRGB = function() {
     return self.rgbArray;
   };
@@ -3356,6 +3376,13 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     }
     return self.yuvArray;
   };
+
+  this.getGray = function() {
+    if (self.grayExpired) {
+      self.genGray();
+    }
+    return self.grayArray;
+  }
 
   this.img2bin = function(img, type='rgb') {
     const height = img.length;
@@ -3388,6 +3415,22 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return bin;
   };
 
+  this.extractChannel = function(img, channel) {
+    const height = img.length;
+    const width = img[0].length;
+    const out = [];
+
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        row.push(img[y][x][channel]);
+      }
+      out.push(row);
+    }
+    
+    return out;
+  }
+
   this.crop = function(img, startX, startY, w, h, channels) {
     const out = [];
 
@@ -3397,6 +3440,28 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
         let pixel = [];
         for (let c=0; c<channels; c++) {
           pixel.push(img[y + startY][x + startX][c]);
+        }
+        row.push(pixel);
+      }
+      out.push(row);
+    }
+
+    return out;
+  }
+
+  this.scaleNN = function(img, outW, outH, channels) {
+    const inH = img.length;
+    const inW = img[0].length;
+    const out = [];
+
+    for (let y=0; y<outH; y++) {
+      let row = [];
+      for (let x=0; x<outW; x++) {
+        let pixel = [];
+        let idx = Math.floor(x * inW / outW);
+        let idy = Math.floor(y * inH / outH);
+        for (let c=0; c<channels; c++) {
+          pixel.push(img[idy][idx][c]);
         }
         row.push(pixel);
       }
