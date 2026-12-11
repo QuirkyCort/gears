@@ -3431,17 +3431,22 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return out;
   }
 
-  this.crop = function(img, startX, startY, w, h, channels) {
+  this.crop = function(img, startX, startY, w, h) {
     const out = [];
 
     for (let y=0; y<h; y++) {
       let row = [];
       for (let x=0; x<w; x++) {
-        let pixel = [];
-        for (let c=0; c<channels; c++) {
-          pixel.push(img[y + startY][x + startX][c]);
+        if (Array.isArray(img[y + startY][x + startX])) {
+          let pixel = [];
+          let channels = img[y + startY][x + startX].length;
+          for (let c=0; c<channels; c++) {
+            pixel.push(img[y + startY][x + startX][c]);
+          }
+          row.push(pixel);
+        } else {
+          row.push(img[y + startY][x + startX]);
         }
-        row.push(pixel);
       }
       out.push(row);
     }
@@ -3449,7 +3454,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return out;
   }
 
-  this.scaleNN = function(img, outW, outH, channels) {
+  this.scaleNN = function(img, outW, outH) {
     const inH = img.length;
     const inW = img[0].length;
     const out = [];
@@ -3457,13 +3462,20 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     for (let y=0; y<outH; y++) {
       let row = [];
       for (let x=0; x<outW; x++) {
-        let pixel = [];
-        let idx = Math.floor(x * inW / outW);
-        let idy = Math.floor(y * inH / outH);
-        for (let c=0; c<channels; c++) {
-          pixel.push(img[idy][idx][c]);
+        let idx = Math.round(x * inW / outW);
+        let idy = Math.round(y * inH / outH);
+
+        if (Array.isArray(img[0][0])) {
+          let channels = img[0][0].length;
+
+          let pixel = [];
+          for (let c=0; c<channels; c++) {
+            pixel.push(img[idy][idx][c]);
+          }
+          row.push(pixel);
+        } else {
+          row.push(img[idy][idx]);
         }
-        row.push(pixel);
       }
       out.push(row);
     }

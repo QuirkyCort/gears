@@ -504,13 +504,13 @@ var $builtinmodule = function(name) {
       return Sk.ffi.remapToPy(resultsObj);
     });
 
-    $loc.crop = new Sk.builtin.func(function(self, img, startX, startY, w, h, channels) {
-      let resultsObj = self.sensor.crop(Sk.ffi.remapToJs(img), startX.v, startY.v, w.v, h.v, channels.v);
+    $loc.crop = new Sk.builtin.func(function(self, img, startX, startY, w, h) {
+      let resultsObj = self.sensor.crop(Sk.ffi.remapToJs(img), startX.v, startY.v, w.v, h.v);
       return Sk.ffi.remapToPy(resultsObj);
     });    
 
-    $loc.scaleNN = new Sk.builtin.func(function(self, img, outW, outH, channels) {
-      let resultsObj = self.sensor.scaleNN(Sk.ffi.remapToJs(img), outW.v, outH.v, channels.v);
+    $loc.scaleNN = new Sk.builtin.func(function(self, img, outW, outH) {
+      let resultsObj = self.sensor.scaleNN(Sk.ffi.remapToJs(img), outW.v, outH.v);
       return Sk.ffi.remapToPy(resultsObj);
     });    
 

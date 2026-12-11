@@ -173,11 +173,11 @@ class CameraSensor:
   def extract_channel(self, img, channel):
     return self.sensor.extractChannel(img, channel)
 
-  def crop(self, img, x, y, width, height, channels=3):
-    return self.sensor.crop(img, x, y, width, height, channels)
+  def crop(self, img, x, y, width, height):
+    return self.sensor.crop(img, x, y, width, height)
 
-  def scale_NN(self, img, outW, outH, channels):
-    return self.sensor.scaleNN(img, outW, outH, channels)
+  def scale_NN(self, img, outW, outH):
+    return self.sensor.scaleNN(img, outW, outH)
 
   def img2bin(self, img, type):
     return self.sensor.img2bin(img, type)
