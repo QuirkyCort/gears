@@ -17,6 +17,8 @@ var skulpt = new function() {
     './pybricks/ev3devices.py': 'pybricks/ev3devices.py?v=bc0d0d9f',
     './pybricks/robotics.py': 'pybricks/robotics.py?v=bf287d71',
     './ev3dev2/Training_Wheels.py': 'ev3dev2/Training_Wheels.py?v=ad06cf56',
+    './nn.py': 'python/nn.py?v=ad06cf56',
+    './json.js': 'python/json.js?v=ad06cf56',
   };
   this.preloadedLibs = {};
 
@@ -28,9 +30,102 @@ var skulpt = new function() {
       __future__: Sk.python3
     });
     Sk.execLimit = 5000;
+    Sk.builtins.open = function (filename, mode, buffering) {
+      const name = Sk.ffi.remapToJs(filename);
+      const m = mode === undefined ? "r" : Sk.ffi.remapToJs(mode);
+
+      if (!m.includes("r")) {
+        throw new Sk.builtin.NotImplementedError("Only read mode is supported");
+      }
+
+      const content = self.builtinRead(name);
+      return self.makeFileObject(name, m, content);
+    };
 
     self.preload();
   };
+
+  this.makeFileObject = function(name, mode, content) {
+    const isWrite = mode.includes("w");
+    const isAppend = mode.includes("a");
+    const isRead = mode.includes("r") || mode.includes("+");
+
+    // if (!isWrite && !isAppend && !vfs.has(name)) {
+    //   throw new Sk.builtin.IOError(`No such file: '${name}'`);
+    // }
+
+    // let buffer = isWrite ? "" : (vfs.get(name) ?? "");
+    let buffer = content;
+    let pos = isAppend ? buffer.length : 0;
+    let closed = false;
+
+    const ensureOpen = () => {
+      if (closed) {
+        throw new Sk.builtin.ValueError("I/O operation on closed file.");
+      }
+    };
+
+    const fileObj = {
+      read: new Sk.builtin.func((sizePy) => {
+        ensureOpen();
+        if (!isRead && !mode.includes("+")) {
+          throw new Sk.builtin.IOError("File not open for reading");
+        }
+        const size =
+          sizePy === undefined || Sk.builtin.checkNone(sizePy)
+            ? -1
+            : Sk.ffi.remapToJs(sizePy);
+
+        const chunk = size < 0 ? buffer.slice(pos) : buffer.slice(pos, pos + size);
+        pos += chunk.length;
+        return new Sk.builtin.str(chunk);
+      }),
+
+      readline: new Sk.builtin.func(() => {
+        ensureOpen();
+        const nl = buffer.indexOf("\n", pos);
+        const end = nl === -1 ? buffer.length : nl + 1;
+        const line = buffer.slice(pos, end);
+        pos = end;
+        return new Sk.builtin.str(line);
+      }),
+
+      write: new Sk.builtin.func((dataPy) => {
+        ensureOpen();
+        if (!isWrite && !isAppend && !mode.includes("+")) {
+          throw new Sk.builtin.IOError("File not open for writing");
+        }
+        const text = Sk.ffi.remapToJs(dataPy);
+        buffer = buffer.slice(0, pos) + text + buffer.slice(pos + text.length);
+        pos += text.length;
+        vfs.set(name, buffer);
+        return new Sk.builtin.int_(text.length);
+      }),
+
+      close: new Sk.builtin.func(() => {
+        closed = true;
+        return Sk.builtin.none.none$;
+      }),
+
+      __enter__: new Sk.builtin.func(() => fileObj),
+      __exit__: new Sk.builtin.func(() => {
+        closed = true;
+        return Sk.builtin.none.none$;
+      }),
+    };
+
+    // Expose JS methods as Python attributes via a Skulpt object wrapper
+    const pyFile = Sk.misceval.callsimArray(Sk.builtin.object);
+    Object.assign(pyFile, fileObj);
+    pyFile.tp$getattr = function (pyName) {
+      const key = Sk.ffi.remapToJs(pyName);
+      if (Object.prototype.hasOwnProperty.call(fileObj, key)) {
+        return fileObj[key];
+      }
+      return Sk.builtin.object.prototype.tp$getattr.call(this, pyName);
+    };
+    return pyFile;
+  }
 
   // Run program
   this.runPython = function(prog) {

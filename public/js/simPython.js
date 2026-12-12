@@ -38,6 +38,31 @@ var $builtinmodule = function(name) {
 
   }, 'System', []);
 
+  mod.NN = Sk.misceval.buildClass(mod, function($gbl, $loc) {
+    var self = this;
+
+    $loc.__init__ = new Sk.builtin.func(function(self) {
+      self.net = new Network();
+    });
+
+    $loc.set_model = new Sk.builtin.func(function(self, model) {
+      self.net.set_model(Sk.ffi.remapToJs(model));
+    });
+
+    $loc.set_model_from_json = new Sk.builtin.func(function(self, model) {
+      self.net.set_model_from_json(Sk.ffi.remapToJs(model));
+    });
+
+    $loc.forward = new Sk.builtin.func(function(self, data) {
+      return Sk.ffi.remapToPy(self.net.forward(Sk.ffi.remapToJs(data)));
+    });
+
+    $loc.largest_class = new Sk.builtin.func(function(self, values) {
+      return Sk.ffi.remapToPy(largest_class(Sk.ffi.remapToJs(values)));
+    });
+
+  }, 'NN', []);
+
   mod.Motor = Sk.misceval.buildClass(mod, function($gbl, $loc) {
     var self = this;
 
