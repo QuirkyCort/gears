@@ -780,11 +780,23 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
-    'camera_get_yuv': function(block) {
+    'camera_get_img': function(block) {
       var dropdown_port = block.getFieldValue('port');
+      var dropdown_type = block.getFieldValue('type');
       dropdown_port = self.getPort(dropdown_port, 'CameraSensor');
 
-      var code = 'camera_sensor_in' + dropdown_port + '.get_yuv()';
+      let type;
+      if (dropdown_type == 'RGB') {
+        type = 'get_rgb';
+      } else if (dropdown_type == 'HSV') {
+        type = 'get_hsv';
+      } else if (dropdown_type == 'YUV') {
+        type = 'get_yuv';
+      } else if (dropdown_type == 'GRAYSCALE') {
+        type = 'get_gray';
+      }
+
+      var code = 'camera_sensor_in' + dropdown_port + '.' + type + '()';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 

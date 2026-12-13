@@ -1548,11 +1548,14 @@ let MSGS = {
     pt: 'Você deve executar o bloco de captura de imagem primeiro',
     it: 'È necessario eseguire prima il blocco di acquisizione dell\'immagine',
   },
-  '#blk-camera_get_yuv#': {
-    en: 'get YUV values from camera',
+  '#blk-camera_get#': {
+    en: 'get',
   },
-  '#blk-camera_get_yuv_tooltip#': {
-    en: 'You must run the capture image block first. Returns a 100 x 100 x 3 array of YUV values.',
+  '#blk-camera_from_camera#': {
+    en: 'from camera',
+  },
+  '#blk-camera_get_img_tooltip#': {
+    en: 'You must run the capture image block first. Returns a 100 x 100 x 3 array of RGB/HSV/YUV or 100 x 100 array of Grayscale values.',
   },
   '#blk-camera_find_blobs#': {
     en: 'find blobs from camera',

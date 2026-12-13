@@ -2674,9 +2674,19 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
-  "type": "camera_get_yuv",
-  "message0": "#blk-camera_get_yuv# #blk-on_port# %1",
+  "type": "camera_get_img",
+  "message0": "#blk-camera_get# %1 #blk-camera_from_camera# #blk-on_port# %2",
   "args0": [
+    {
+      "type": "field_dropdown",
+      "name": "type",
+      "options": [
+        ["RGB", "RGB"],
+        ["HSV", "HSV"],
+        ["YUV", "YUV"],
+        ["Grayscale", "GRAYSCALE"]
+      ]
+    },
     {
       "type": "field_dropdown",
       "name": "port",
@@ -2730,7 +2740,7 @@
   ],
   "output": "Array",
   "colour": 160,
-  "tooltip": "#blk-camera_get_yuv_tooltip#",
+  "tooltip": "#blk-camera_get_img_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
