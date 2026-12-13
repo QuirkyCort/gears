@@ -210,6 +210,18 @@
         </shadow>
       </value>
     </block>
+    <block type="camera_scale">
+      <value name="w">
+        <shadow type="math_number">
+          <field name="NUM">8</field>
+        </shadow>
+      </value>
+      <value name="h">
+        <shadow type="math_number">
+          <field name="NUM">8</field>
+        </shadow>
+      </value>
+    </block>
     <block type="camera_find_blobs_3">
       <value name="min1">
         <shadow type="math_number">

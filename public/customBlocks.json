@@ -2923,6 +2923,39 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
+  "type": "camera_scale",
+  "message0": "#blk-camera_scale# %1 #blk-to# #blk-w# %2 #blk-h# %3 #blk-using# %4",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "input_value",
+      "name": "w",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "h",
+      "check": "Number"
+    },
+    {
+      "type": "field_dropdown",
+      "name": "type",
+      "options": [
+        ["Nearest Neighbor", "NEAREST"],
+        ["Bilinear", "BILINEAR"]
+      ]
+    }
+  ],
+  "inputsInline": true,
+  "output": "Array",
+  "colour": 160,
+  "tooltip": "#blk-camera_scale_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
   "type": "plotter_init",
   "message0": "#blk-plotter_init# %1 #blk-minY# %2 #blk-maxX# %3 #blk-maxY# %4",
   "args0": [

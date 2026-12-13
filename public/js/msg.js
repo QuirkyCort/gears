@@ -1632,6 +1632,15 @@ let MSGS = {
   '#blk-h#': {
     en: 'height',
   },
+  '#blk-camera_scale#': {
+    en: 'scale image',
+  },
+  '#blk-camera_scale_tooltip#': {
+    en: 'Scale image to the specified width and height.',
+  },
+  '#blk-using#': {
+    en: 'using',
+  },
   '#blk-tw_fwd#': {
     en: 'Move Forward',
     ko: '앞으로 이동하기',

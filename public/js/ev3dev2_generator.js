@@ -842,6 +842,23 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
+    'camera_scale': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var w = Blockly.Python.valueToCode(block, 'w', Blockly.Python.ORDER_ATOMIC);
+      var h = Blockly.Python.valueToCode(block, 'h', Blockly.Python.ORDER_ATOMIC);
+      var type = block.getFieldValue('type');
+      dropdown_port = self.getPort('AUTO', 'CameraSensor');
+
+      if (type == 'NEAREST') {
+        type = 'nearest';
+      } else if (type == 'BILINEAR') {
+        type = 'bilinear';
+      }
+
+      var code = 'camera_sensor_in' + dropdown_port + '.scale(' + img + ', ' + w + ', ' + h + ', \'' + type + '\')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
     'radio_send': function(block) {
       var dropdown_robot = block.getFieldValue('robot');
       var text_mailbox = block.getFieldValue('mailbox');
