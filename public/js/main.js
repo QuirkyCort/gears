@@ -732,15 +732,13 @@ var main = new function() {
       }
 
       for (let filename of filenames) {
-        if (filename.endsWith('.py')) {
-          await zip.file(filename).async('string')
-            .then(function(content){
-              if (filename == 'gearsPython.py') {
-                filename = 'main.py';
-              }
-              filesManager.add(filename, content);
-            });
-        }
+        await zip.file(filename).async('string')
+          .then(function(content){
+            if (filename == 'gearsPython.py') {
+              filename = 'main.py';
+            }
+            filesManager.add(filename, content);
+          });
       }
 
       filesManager.modified = true;
