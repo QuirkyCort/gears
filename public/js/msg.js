@@ -1599,11 +1599,11 @@ let MSGS = {
     it: 'pixels',
     ko: '픽셀',
   },
-  '#blk-camera_find_blobs_3_tooltip#': {
-    en: 'Works like the other find blob, but requires an image input. You can use any type of 3 channels image (RGB, HSV, YUV).',
+  '#blk-camera_find_blobs_3#': {
+    en: 'find blobs from image',
   },
-  '#blk-with_image#': {
-    en: 'with image',
+  '#blk-camera_find_blobs_3_tooltip#': {
+    en: 'Input can be any type of 3 channels image (RGB, HSV, YUV). Set min/max for each channel. Blobs with less than the specified number of pixels will be filtered out. Returns a list of blobs, each blob is a list of [pixels, centroidX, centroidY, x, y, width, height].',
   },
   '#blk-matching_1#': {
     en: 'matching 1:',
@@ -1613,6 +1613,24 @@ let MSGS = {
   },
   '#blk-3#': {
     en: '3:',
+  },
+  '#blk-camera_crop#': {
+    en: 'crop image',
+  },
+  '#blk-camera_crop_tooltip#': {
+    en: 'Crop image from the specified x, y, width, height.',
+  },
+  '#blk-x#': {
+    en: 'x',
+  },
+  '#blk-y#': {
+    en: 'y',
+  },
+  '#blk-w#': {
+    en: 'width',
+  },
+  '#blk-h#': {
+    en: 'height',
   },
   '#blk-tw_fwd#': {
     en: 'Move Forward',

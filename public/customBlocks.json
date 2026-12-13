@@ -2840,58 +2840,8 @@
 },
 {
   "type": "camera_find_blobs_3",
-  "message0": "#blk-camera_find_blobs# #blk-on_port# %1 #blk-with_image# %2 #blk-matching_1# %3 %4 #blk-2# %5 %6 #blk-3# %7 %8 #blk-and_at_least# %9 #blk-pixels#",
+  "message0": "#blk-camera_find_blobs_3# %1 #blk-matching_1# %2 %3 #blk-2# %4 %5 #blk-3# %6 %7 #blk-and_at_least# %8 #blk-pixels#",
   "args0": [
-    {
-      "type": "field_dropdown",
-      "name": "port",
-      "options": [
-        [
-          "Auto",
-          "AUTO"
-        ],
-        [
-          "1",
-          "1"
-        ],
-        [
-          "2",
-          "2"
-        ],
-        [
-          "3",
-          "3"
-        ],
-        [
-          "4",
-          "4"
-        ],
-        [
-          "5",
-          "5"
-        ],
-        [
-          "6",
-          "6"
-        ],
-        [
-          "7",
-          "7"
-        ],
-        [
-          "8",
-          "8"
-        ],
-        [
-          "9",
-          "9"
-        ],
-        [
-          "10",
-          "10"
-        ]
-      ]
-    },
     {
       "type": "input_value",
       "name": "img"
@@ -2935,6 +2885,41 @@
   "output": "Array",
   "colour": 160,
   "tooltip": "#blk-camera_find_blobs_3_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
+  "type": "camera_crop",
+  "message0": "#blk-camera_crop# %1 #blk-x# %2 #blk-y# %3 #blk-w# %4 #blk-h# %5",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "input_value",
+      "name": "x",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "y",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "w",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "h",
+      "check": "Number"
+    }
+  ],
+  "inputsInline": true,
+  "output": "Array",
+  "colour": 160,
+  "tooltip": "#blk-camera_crop_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {

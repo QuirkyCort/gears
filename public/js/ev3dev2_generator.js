@@ -816,7 +816,6 @@ var ev3dev2_generator = new function() {
     },
 
     'camera_find_blobs_3': function(block) {
-      var dropdown_port = block.getFieldValue('port');
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var min1 = Blockly.Python.valueToCode(block, 'min1', Blockly.Python.ORDER_ATOMIC);
       var max1 = Blockly.Python.valueToCode(block, 'max1', Blockly.Python.ORDER_ATOMIC);
@@ -825,9 +824,21 @@ var ev3dev2_generator = new function() {
       var min3 = Blockly.Python.valueToCode(block, 'min3', Blockly.Python.ORDER_ATOMIC);
       var max3 = Blockly.Python.valueToCode(block, 'max3', Blockly.Python.ORDER_ATOMIC);
       var pixels_threshold = Blockly.Python.valueToCode(block, 'pixels_threshold', Blockly.Python.ORDER_ATOMIC);
-      dropdown_port = self.getPort(dropdown_port, 'CameraSensor');
+      dropdown_port = self.getPort('AUTO', 'CameraSensor');
 
       var code = 'camera_sensor_in' + dropdown_port + '.find_blobs_3(' + img + ', (' + min1 + ', ' + max1 + ', ' + min2 + ', ' + max2 + ', ' + min3 + ', ' + max3 + '), ' + pixels_threshold + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
+    'camera_crop': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var x = Blockly.Python.valueToCode(block, 'x', Blockly.Python.ORDER_ATOMIC);
+      var y = Blockly.Python.valueToCode(block, 'y', Blockly.Python.ORDER_ATOMIC);
+      var w = Blockly.Python.valueToCode(block, 'w', Blockly.Python.ORDER_ATOMIC);
+      var h = Blockly.Python.valueToCode(block, 'h', Blockly.Python.ORDER_ATOMIC);
+      dropdown_port = self.getPort('AUTO', 'CameraSensor');
+
+      var code = 'camera_sensor_in' + dropdown_port + '.crop(' + img + ', ' + x + ', ' + y + ', ' + w + ', ' + h + ')';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
