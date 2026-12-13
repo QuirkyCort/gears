@@ -176,8 +176,8 @@ class CameraSensor:
   def crop(self, img, x, y, width, height):
     return self.sensor.crop(img, x, y, width, height)
 
-  def scale_NN(self, img, outW, outH):
-    return self.sensor.scaleNN(img, outW, outH)
+  def scale(self, img, outW, outH, method='nearest'):
+    return self.sensor.scale(img, outW, outH, method)
 
   def img2bin(self, img, type):
     return self.sensor.img2bin(img, type)

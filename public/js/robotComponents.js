@@ -3454,7 +3454,7 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return out;
   }
 
-  this.scaleNN = function(img, outW, outH) {
+  this.scaleNearest = function(img, outW, outH) {
     const inH = img.length;
     const inW = img[0].length;
     const out = [];
@@ -3481,6 +3481,59 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     }
 
     return out;
+  }
+
+  this.scaleBilinear = function(img, outW, outH) {
+    const inH = img.length;
+    const inW = img[0].length;
+    const out = [];
+
+    for (let y=0; y<outH; y++) {
+      let row = [];
+      for (let x=0; x<outW; x++) {
+        let idx = x * inW / outW;
+        let idy = y * inH / outH;
+
+        let idx1 = Math.floor(idx);
+        let idx2 = Math.min(Math.ceil(idx), inW - 1);
+        let idy1 = Math.floor(idy);
+        let idy2 = Math.min(Math.ceil(idy), inH - 1);
+
+        let q11 = img[idy1][idx1];
+        let q12 = img[idy2][idx1];
+        let q21 = img[idy1][idx2];
+        let q22 = img[idy2][idx2];
+
+        if (Array.isArray(img[0][0])) {
+          let channels = img[0][0].length;
+
+          let pixel = [];
+          for (let c=0; c<channels; c++) {
+            let r1 = ((idx2 - idx) / (idx2 - idx1)) * q11[c] + ((idx - idx1) / (idx2 - idx1)) * q21[c];
+            let r2 = ((idx2 - idx) / (idx2 - idx1)) * q12[c] + ((idx - idx1) / (idx2 - idx1)) * q22[c];
+
+            pixel.push(((idy2 - idy) / (idy2 - idy1)) * r1 + ((idy - idy1) / (idy2 - idy1)) * r2);
+          }
+          row.push(pixel);
+        } else {
+          let r1 = ((idx2 - idx) / (idx2 - idx1)) * q11 + ((idx - idx1) / (idx2 - idx1)) * q21;
+          let r2 = ((idx2 - idx) / (idx2 - idx1)) * q12 + ((idx - idx1) / (idx2 - idx1)) * q22;
+
+          row.push(((idy2 - idy) / (idy2 - idy1)) * r1 + ((idy - idy1) / (idy2 - idy1)) * r2);
+        }
+      }
+      out.push(row);
+    }
+
+    return out;
+  }
+
+  this.scale = function(img, outW, outH, method='nearest') {
+    if (method == 'bilinear') {
+      return this.scaleBilinear(img, outW, outH);
+    } else {
+      return this.scaleNearest(img, outW, outH);
+    }
   }
 
   this.flatten = function(img) {

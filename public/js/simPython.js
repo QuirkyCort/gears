@@ -534,8 +534,8 @@ var $builtinmodule = function(name) {
       return Sk.ffi.remapToPy(resultsObj);
     });    
 
-    $loc.scaleNN = new Sk.builtin.func(function(self, img, outW, outH) {
-      let resultsObj = self.sensor.scaleNN(Sk.ffi.remapToJs(img), outW.v, outH.v);
+    $loc.scale = new Sk.builtin.func(function(self, img, outW, outH, method) {
+      let resultsObj = self.sensor.scale(Sk.ffi.remapToJs(img), outW.v, outH.v, method.v);
       return Sk.ffi.remapToPy(resultsObj);
     });    
 
