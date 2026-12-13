@@ -3498,6 +3498,8 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
         let idx2 = Math.min(Math.ceil(idx), inW - 1);
         let idy1 = Math.floor(idy);
         let idy2 = Math.min(Math.ceil(idy), inH - 1);
+        let dx = idx2 - idx1;
+        let dy = idy2 - idy1;
 
         let q11 = img[idy1][idx1];
         let q12 = img[idy2][idx1];
@@ -3509,17 +3511,37 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
 
           let pixel = [];
           for (let c=0; c<channels; c++) {
-            let r1 = ((idx2 - idx) / (idx2 - idx1)) * q11[c] + ((idx - idx1) / (idx2 - idx1)) * q21[c];
-            let r2 = ((idx2 - idx) / (idx2 - idx1)) * q12[c] + ((idx - idx1) / (idx2 - idx1)) * q22[c];
+            let r1, r2;
+            if (dx == 0) {
+              r1 = q11[c];
+              r2 = q12[c];
+            } else {
+              r1 = ((idx2 - idx) / dx) * q11[c] + ((idx - idx1) / dx) * q21[c];
+              r2 = ((idx2 - idx) / dx) * q12[c] + ((idx - idx1) / dx) * q22[c];
+            }
 
-            pixel.push(((idy2 - idy) / (idy2 - idy1)) * r1 + ((idy - idy1) / (idy2 - idy1)) * r2);
+            if (dy == 0) {
+              pixel.push(r1);
+            } else {
+              pixel.push(((idy2 - idy) / dy) * r1 + ((idy - idy1) / dy) * r2);
+            }
           }
           row.push(pixel);
         } else {
-          let r1 = ((idx2 - idx) / (idx2 - idx1)) * q11 + ((idx - idx1) / (idx2 - idx1)) * q21;
-          let r2 = ((idx2 - idx) / (idx2 - idx1)) * q12 + ((idx - idx1) / (idx2 - idx1)) * q22;
+          let r1, r2;
+          if (dx == 0) {
+            r1 = q11;
+            r2 = q12;
+          } else {
+            r1 = ((idx2 - idx) / dx) * q11 + ((idx - idx1) / dx) * q21;
+            r2 = ((idx2 - idx) / dx) * q12 + ((idx - idx1) / dx) * q22;
+          }
 
-          row.push(((idy2 - idy) / (idy2 - idy1)) * r1 + ((idy - idy1) / (idy2 - idy1)) * r2);
+          if (dy == 0) {
+            row.push(r1);
+          } else {
+            row.push(((idy2 - idy) / dy) * r1 + ((idy - idy1) / dy) * r2);
+          }
         }
       }
       out.push(row);
