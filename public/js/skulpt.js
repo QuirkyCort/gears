@@ -154,7 +154,7 @@ var skulpt = new function() {
       },
       function(err) {
         self.running = false;
-        if (err instanceof Sk.builtin.ExternalError) {
+        if (err.nativeError == 'aborted execution') {
           console.log(err.toString());
         } else {
           simPanel.consoleWriteErrors(err.toString());
