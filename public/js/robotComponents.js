@@ -181,7 +181,7 @@ MV = {
 
     for (let y=0; y<height; y++) {
       for (let x=0; x<width; x++) {
-        if (type == 'gray') {
+        if (type == 'grayscale') {
           bin[y * width + x] = img[y][x];
         } else if (type == 'hsv') {
           bin[y * width * channels + x * channels + 0] = img[y][x][0] / 2;

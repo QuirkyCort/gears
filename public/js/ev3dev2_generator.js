@@ -815,7 +815,7 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
-    'camera_find_blobs_3': function(block) {
+    'img_find_blobs_3': function(block) {
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var min1 = Blockly.Python.valueToCode(block, 'min1', Blockly.Python.ORDER_ATOMIC);
       var max1 = Blockly.Python.valueToCode(block, 'max1', Blockly.Python.ORDER_ATOMIC);
@@ -829,7 +829,7 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
-    'camera_crop': function(block) {
+    'img_crop': function(block) {
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var x = Blockly.Python.valueToCode(block, 'x', Blockly.Python.ORDER_ATOMIC);
       var y = Blockly.Python.valueToCode(block, 'y', Blockly.Python.ORDER_ATOMIC);
@@ -840,7 +840,7 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
-    'camera_scale': function(block) {
+    'img_scale': function(block) {
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var w = Blockly.Python.valueToCode(block, 'w', Blockly.Python.ORDER_ATOMIC);
       var h = Blockly.Python.valueToCode(block, 'h', Blockly.Python.ORDER_ATOMIC);
@@ -853,6 +853,33 @@ var ev3dev2_generator = new function() {
       }
 
       var code = 'mv_scale(' + img + ', ' + w + ', ' + h + ', \'' + type + '\')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
+    'img_extract_channel': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var channel = Blockly.Python.valueToCode(block, 'channel', Blockly.Python.ORDER_ATOMIC);
+
+      var code = 'mv_extract_channel(' + img + ', ' + channel + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
+    'img_to_binary': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var dropdown_type = block.getFieldValue('type');
+
+      let type;
+      if (dropdown_type == 'RGB') {
+        type = 'rgb';
+      } else if (dropdown_type == 'HSV') {
+        type = 'hsv';
+      } else if (dropdown_type == 'YUV') {
+        type = 'yuv';
+      } else if (dropdown_type == 'GRAYSCALE') {
+        type = 'grayscale';
+      }
+
+      var code = 'mv_img2bin(' + img + ', \'' + type + '\')';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 

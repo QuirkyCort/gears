@@ -2839,8 +2839,8 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
-  "type": "camera_find_blobs_3",
-  "message0": "#blk-camera_find_blobs_3# %1 #blk-matching_1# %2 %3 #blk-2# %4 %5 #blk-3# %6 %7 #blk-and_at_least# %8 #blk-pixels#",
+  "type": "img_find_blobs_3",
+  "message0": "#blk-img_find_blobs_3# %1 #blk-matching_1# %2 %3 #blk-2# %4 %5 #blk-3# %6 %7 #blk-and_at_least# %8 #blk-pixels#",
   "args0": [
     {
       "type": "input_value",
@@ -2884,12 +2884,12 @@
   ],
   "output": "Array",
   "colour": 230,
-  "tooltip": "#blk-camera_find_blobs_3_tooltip#",
+  "tooltip": "#blk-img_find_blobs_3_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
-  "type": "camera_crop",
-  "message0": "#blk-camera_crop# %1 #blk-x# %2 #blk-y# %3 #blk-w# %4 #blk-h# %5",
+  "type": "img_crop",
+  "message0": "#blk-img_crop# %1 #blk-x# %2 #blk-y# %3 #blk-w# %4 #blk-h# %5",
   "args0": [
     {
       "type": "input_value",
@@ -2919,12 +2919,12 @@
   "inputsInline": true,
   "output": "Array",
   "colour": 230,
-  "tooltip": "#blk-camera_crop_tooltip#",
+  "tooltip": "#blk-img_crop_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
-  "type": "camera_scale",
-  "message0": "#blk-camera_scale# %1 #blk-to# #blk-w# %2 #blk-h# %3 #blk-using# %4",
+  "type": "img_scale",
+  "message0": "#blk-img_scale# %1 #blk-to# #blk-w# %2 #blk-h# %3 #blk-using# %4",
   "args0": [
     {
       "type": "input_value",
@@ -2952,7 +2952,52 @@
   "inputsInline": true,
   "output": "Array",
   "colour": 230,
-  "tooltip": "#blk-camera_scale_tooltip#",
+  "tooltip": "#blk-img_scale_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
+  "type": "img_extract_channel",
+  "message0": "#blk-img_extract_channel# %1 #blk-channel# %2",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "input_value",
+      "name": "channel",
+      "check": "Number"
+    }
+  ],
+  "inputsInline": true,
+  "output": "Array",
+  "colour": 230,
+  "tooltip": "#blk-img_extract_channel_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
+  "type": "img_to_binary",
+  "message0": "#blk-img_to_binary# %1 #blk-of_type# %2 #blk-to_binary#",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "field_dropdown",
+      "name": "type",
+      "options": [
+        ["RGB", "RGB"],
+        ["HSV", "HSV"],
+        ["YUV", "YUV"],
+        ["Grayscale", "GRAYSCALE"]
+      ]
+    }
+  ],
+  "inputsInline": true,
+  "output": "Bytes",
+  "colour": 230,
+  "tooltip": "#blk-img_to_binary_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {

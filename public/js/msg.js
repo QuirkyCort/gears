@@ -1602,10 +1602,10 @@ let MSGS = {
     it: 'pixels',
     ko: '픽셀',
   },
-  '#blk-camera_find_blobs_3#': {
+  '#blk-img_find_blobs_3#': {
     en: 'find blobs from image',
   },
-  '#blk-camera_find_blobs_3_tooltip#': {
+  '#blk-img_find_blobs_3_tooltip#': {
     en: 'Input can be any type of 3 channels image (RGB, HSV, YUV). Set min/max for each channel. Blobs with less than the specified number of pixels will be filtered out. Returns a list of blobs, each blob is a list of [pixels, centroidX, centroidY, x, y, width, height].',
   },
   '#blk-matching_1#': {
@@ -1617,10 +1617,10 @@ let MSGS = {
   '#blk-3#': {
     en: '3:',
   },
-  '#blk-camera_crop#': {
+  '#blk-img_crop#': {
     en: 'crop image',
   },
-  '#blk-camera_crop_tooltip#': {
+  '#blk-img_crop_tooltip#': {
     en: 'Crop image from the specified x, y, width, height.',
   },
   '#blk-x#': {
@@ -1635,14 +1635,41 @@ let MSGS = {
   '#blk-h#': {
     en: 'height',
   },
-  '#blk-camera_scale#': {
+  '#blk-img_scale#': {
     en: 'scale image',
   },
-  '#blk-camera_scale_tooltip#': {
+  '#blk-img_scale_tooltip#': {
     en: 'Scale image to the specified width and height.',
   },
   '#blk-using#': {
     en: 'using',
+  },
+  '#blk-img_scale_tooltip#': {
+    en: 'Scale image to the specified width and height.',
+  },
+  '#blk-img_extract_channel#': {
+    en: 'extract from image',
+  },
+  '#blk-channel#': {
+    en: 'channel',
+  },
+  '#blk-img_extract_channel_tooltip#': {
+    en: 'Extract a specific channel from the image (starting from 0).',
+  },
+  '#blk-img_extract_channel#': {
+    en: 'extract from image',
+  },
+  '#blk-img_to_binary#': {
+    en: 'convert image',
+  },
+  '#blk-of_type#': {
+    en: 'of type',
+  },
+  '#blk-to_binary#': {
+    en: 'to binary',
+  },
+  '#blk-img_to_binary_tooltip#': {
+    en: 'Convert the image to binary format, suitable for writing to a file. Returns a Bytes object.',
   },
   '#blk-tw_fwd#': {
     en: 'Move Forward',
