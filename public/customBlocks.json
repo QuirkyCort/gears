@@ -2883,7 +2883,7 @@
     }
   ],
   "output": "Array",
-  "colour": 160,
+  "colour": 230,
   "tooltip": "#blk-camera_find_blobs_3_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
@@ -2918,7 +2918,7 @@
   ],
   "inputsInline": true,
   "output": "Array",
-  "colour": 160,
+  "colour": 230,
   "tooltip": "#blk-camera_crop_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
@@ -2951,7 +2951,7 @@
   ],
   "inputsInline": true,
   "output": "Array",
-  "colour": 160,
+  "colour": 230,
   "tooltip": "#blk-camera_scale_tooltip#",
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },

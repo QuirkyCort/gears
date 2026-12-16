@@ -44,6 +44,9 @@ let MSGS = {
     it: 'Sensore',
     ko: '센서 감지하기',
   },
+  '#blk-image#': {
+    en: 'Image',
+  },
   '#blk-sound#': {
     en: 'Sound',
     tlh: 'wab',

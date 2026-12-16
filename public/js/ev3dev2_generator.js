@@ -824,9 +824,8 @@ var ev3dev2_generator = new function() {
       var min3 = Blockly.Python.valueToCode(block, 'min3', Blockly.Python.ORDER_ATOMIC);
       var max3 = Blockly.Python.valueToCode(block, 'max3', Blockly.Python.ORDER_ATOMIC);
       var pixels_threshold = Blockly.Python.valueToCode(block, 'pixels_threshold', Blockly.Python.ORDER_ATOMIC);
-      dropdown_port = self.getPort('AUTO', 'CameraSensor');
 
-      var code = 'camera_sensor_in' + dropdown_port + '.find_blobs_3(' + img + ', (' + min1 + ', ' + max1 + ', ' + min2 + ', ' + max2 + ', ' + min3 + ', ' + max3 + '), ' + pixels_threshold + ')';
+      var code = 'mv_find_blobs_3(' + img + ', (' + min1 + ', ' + max1 + ', ' + min2 + ', ' + max2 + ', ' + min3 + ', ' + max3 + '), ' + pixels_threshold + ')';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
@@ -836,9 +835,8 @@ var ev3dev2_generator = new function() {
       var y = Blockly.Python.valueToCode(block, 'y', Blockly.Python.ORDER_ATOMIC);
       var w = Blockly.Python.valueToCode(block, 'w', Blockly.Python.ORDER_ATOMIC);
       var h = Blockly.Python.valueToCode(block, 'h', Blockly.Python.ORDER_ATOMIC);
-      dropdown_port = self.getPort('AUTO', 'CameraSensor');
 
-      var code = 'camera_sensor_in' + dropdown_port + '.crop(' + img + ', ' + x + ', ' + y + ', ' + w + ', ' + h + ')';
+      var code = 'mv_crop(' + img + ', ' + x + ', ' + y + ', ' + w + ', ' + h + ')';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
@@ -847,7 +845,6 @@ var ev3dev2_generator = new function() {
       var w = Blockly.Python.valueToCode(block, 'w', Blockly.Python.ORDER_ATOMIC);
       var h = Blockly.Python.valueToCode(block, 'h', Blockly.Python.ORDER_ATOMIC);
       var type = block.getFieldValue('type');
-      dropdown_port = self.getPort('AUTO', 'CameraSensor');
 
       if (type == 'NEAREST') {
         type = 'nearest';
@@ -855,7 +852,7 @@ var ev3dev2_generator = new function() {
         type = 'bilinear';
       }
 
-      var code = 'camera_sensor_in' + dropdown_port + '.scale(' + img + ', ' + w + ', ' + h + ', \'' + type + '\')';
+      var code = 'mv_scale(' + img + ', ' + w + ', ' + h + ', \'' + type + '\')';
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 

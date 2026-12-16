@@ -166,6 +166,414 @@ Colors = {
   }
 }
 
+MV = {
+  img2bin: function(img, type='rgb') {
+    const height = img.length;
+    const width = img[0].length;
+    const channels = 3;
+    let bin;
+
+    if (type == 'gray') {
+      bin = new Uint8Array(width * height);
+    } else {
+      bin = new Uint8Array(width * height * channels);
+    }
+
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (type == 'gray') {
+          bin[y * width + x] = img[y][x];
+        } else if (type == 'hsv') {
+          bin[y * width * channels + x * channels + 0] = img[y][x][0] / 2;
+          bin[y * width * channels + x * channels + 1] = img[y][x][1];
+          bin[y * width * channels + x * channels + 2] = img[y][x][2];
+        } else {
+          for (let c=0; c<channels; c++) {
+            bin[y * width * channels + x * channels + c] = img[y][x][c];
+          }
+        }
+      }
+    }
+
+    return bin;
+  },
+
+  extractChannel: function(img, channel) {
+    const height = img.length;
+    const width = img[0].length;
+    const out = [];
+
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        row.push(img[y][x][channel]);
+      }
+      out.push(row);
+    }
+
+    return out;
+  },
+
+  crop: function(img, startX, startY, w, h) {
+    const out = [];
+
+    for (let y=0; y<h; y++) {
+      let row = [];
+      for (let x=0; x<w; x++) {
+        if (Array.isArray(img[y + startY][x + startX])) {
+          let pixel = [];
+          let channels = img[y + startY][x + startX].length;
+          for (let c=0; c<channels; c++) {
+            pixel.push(img[y + startY][x + startX][c]);
+          }
+          row.push(pixel);
+        } else {
+          row.push(img[y + startY][x + startX]);
+        }
+      }
+      out.push(row);
+    }
+
+    return out;
+  },
+
+  scaleNearest: function(img, outW, outH) {
+    const inH = img.length;
+    const inW = img[0].length;
+    const out = [];
+
+    for (let y=0; y<outH; y++) {
+      let row = [];
+      for (let x=0; x<outW; x++) {
+        let idx = Math.round(x * inW / outW);
+        let idy = Math.round(y * inH / outH);
+
+        if (Array.isArray(img[0][0])) {
+          let channels = img[0][0].length;
+
+          let pixel = [];
+          for (let c=0; c<channels; c++) {
+            pixel.push(img[idy][idx][c]);
+          }
+          row.push(pixel);
+        } else {
+          row.push(img[idy][idx]);
+        }
+      }
+      out.push(row);
+    }
+
+    return out;
+  },
+
+  scaleBilinear: function(img, outW, outH) {
+    const inH = img.length;
+    const inW = img[0].length;
+    const out = [];
+
+    for (let y=0; y<outH; y++) {
+      let row = [];
+      for (let x=0; x<outW; x++) {
+        let idx = x * inW / outW;
+        let idy = y * inH / outH;
+
+        let idx1 = Math.floor(idx);
+        let idx2 = Math.min(Math.ceil(idx), inW - 1);
+        let idy1 = Math.floor(idy);
+        let idy2 = Math.min(Math.ceil(idy), inH - 1);
+        let dx = idx2 - idx1;
+        let dy = idy2 - idy1;
+
+        let q11 = img[idy1][idx1];
+        let q12 = img[idy2][idx1];
+        let q21 = img[idy1][idx2];
+        let q22 = img[idy2][idx2];
+
+        if (Array.isArray(img[0][0])) {
+          let channels = img[0][0].length;
+
+          let pixel = [];
+          for (let c=0; c<channels; c++) {
+            let r1, r2;
+            if (dx == 0) {
+              r1 = q11[c];
+              r2 = q12[c];
+            } else {
+              r1 = ((idx2 - idx) / dx) * q11[c] + ((idx - idx1) / dx) * q21[c];
+              r2 = ((idx2 - idx) / dx) * q12[c] + ((idx - idx1) / dx) * q22[c];
+            }
+
+            if (dy == 0) {
+              pixel.push(r1);
+            } else {
+              pixel.push(((idy2 - idy) / dy) * r1 + ((idy - idy1) / dy) * r2);
+            }
+          }
+          row.push(pixel);
+        } else {
+          let r1, r2;
+          if (dx == 0) {
+            r1 = q11;
+            r2 = q12;
+          } else {
+            r1 = ((idx2 - idx) / dx) * q11 + ((idx - idx1) / dx) * q21;
+            r2 = ((idx2 - idx) / dx) * q12 + ((idx - idx1) / dx) * q22;
+          }
+
+          if (dy == 0) {
+            row.push(r1);
+          } else {
+            row.push(((idy2 - idy) / dy) * r1 + ((idy - idy1) / dy) * r2);
+          }
+        }
+      }
+      out.push(row);
+    }
+
+    return out;
+  },
+
+  scale: function(img, outW, outH, method='nearest') {
+    if (method == 'bilinear') {
+      return this.scaleBilinear(img, outW, outH);
+    } else {
+      return this.scaleNearest(img, outW, outH);
+    }
+  },
+
+  flatten: function(img) {
+    const out = [];
+
+    for (let row of img) {
+      for (let pixel of row) {
+        if (Array.isArray(pixel)) {
+          for (let c of pixel) {
+            out.push(c);
+          }
+        } else {
+          out.push(pixel);
+        }
+      }
+    }
+    return out;
+  },
+
+  normalize: function(img, inMin, inMax, outMin, outMax) {
+    const out = [];
+    const inRange = inMax - inMin;
+    const outRange = outMax - outMin;
+    const outInRatio = outRange / inRange;
+
+    for (let a of img) {
+      if (Array.isArray(a)) {
+        let row = [];
+        for (let b of a) {
+          if (Array.isArray(b)) {
+            let pixel = []
+            for (let c of b) {
+              pixel.push((c - inMin) * outInRatio + outMin);
+            }
+            row.push(pixel);
+          } else {
+            row.push((b - inMin) * outInRatio + outMin);
+          }
+        }
+        out.push(row);
+      } else {
+        out.push((a - inMin) * outInRatio + outMin);
+      }
+    }
+
+    return out;
+  },
+
+  threshold3: function(img, thresholds) {
+    // Img dimensions
+    let height = img.length;
+    let width = img[0].length;
+
+    // bw array for thresholded image
+    let outImg = []
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        row.push(0);
+      }
+      outImg.push(row);
+    }
+
+    // check if pixel within threshold
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (
+          img[y][x][0] >= thresholds[0] &&
+          img[y][x][0] <= thresholds[1] &&
+          img[y][x][1] >= thresholds[2] &&
+          img[y][x][1] <= thresholds[3] &&
+          img[y][x][2] >= thresholds[4] &&
+          img[y][x][2] <= thresholds[5]
+        ) {
+          outImg[y][x] = 255;
+        }
+      }
+    }
+
+    return outImg;
+  },
+
+  findBlobsBW: function(img, pixelsThreshold) {
+    function combineBlobsList(blobsList) {
+      let keys = Object.keys(blobsList).map(x=>parseInt(x)).sort();
+
+      function cmp(a, b) {
+          if (a < b) {
+              return -1;
+          } else if (a > b) {
+              return 1;
+          }
+          return 0;
+      }
+      keys.sort(cmp);
+
+      for (let i=keys.length-1; i>0; i--) {
+        let key = keys[i];
+        for (let j=i-1; j>=0; j--) {
+          if (blobsList[keys[j]].includes(key)) {
+            for (let k of blobsList[key]) {
+              if (! blobsList[keys[j]].includes(k)) {
+                blobsList[keys[j]].push(k);
+              }
+            }
+            delete blobsList[key];
+            break;
+          }
+        }
+      }
+
+      for (let i in blobsList) {
+        blobsList[i] = [...new Set(blobsList[i])];
+      }
+    }
+
+    // Img dimensions
+    let height = img.length;
+    let width = img[0].length;
+
+    // array to record pixel groupings
+    let groupings = [];
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        row.push(0);
+      }
+      groupings.push(row);
+    }
+
+    // check if pixel within threshold
+    let blobsList = {};
+    let next_group = 1;
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (img[y][x] === 255) {
+          let left = 0;
+          let top = 0;
+          if (x != 0) {
+            left = groupings[y][x-1];
+          }
+          if (y != 0) {
+            top = groupings[y-1][x];
+          }
+
+          if (left == 0 && top == 0) {
+            groupings[y][x] = next_group;
+            blobsList[next_group] = [next_group];
+            next_group++;
+          } else if (left != 0 && top != 0) {
+            groupings[y][x] = left;
+            blobsList[Math.min(left, top)].push(Math.max(left, top));
+          } else {
+            groupings[y][x] = Math.max(left, top);
+          }
+        }
+      }
+    }
+    // console.log(blobsList);
+
+    // combine blobs list
+    combineBlobsList(blobsList);
+
+    // process blobs
+    blobs = []
+    for (let b in blobsList) {
+      blobs.push({
+        groups: blobsList[b],
+        count: 0,
+        sumX: 0,
+        sumY: 0,
+        minX: width - 1,
+        maxX: 0,
+        minY: height - 1,
+        maxY: 0
+      })
+    }
+
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        for (let blob of blobs) {
+          if (blob.groups.includes(groupings[y][x])) {
+            blob.count++;
+            blob.sumX += x;
+            blob.sumY += y;
+            blob.minX = Math.min(blob.minX, x)
+            blob.maxX = Math.max(blob.maxX, x)
+            blob.minY = Math.min(blob.minY, y)
+            blob.maxY = Math.max(blob.maxY, y)
+            break;
+          }
+        }
+      }
+    }
+
+    // Result
+    results = [];
+    for (let k in blobs) {
+      let blob = blobs[k];
+      if (blob.count < pixelsThreshold) {
+        continue;
+      }
+      results.push({
+        pixels: blob.count,
+        cx: blob.sumX / blob.count,
+        cy: blob.sumY / blob.count,
+        x: blob.minX,
+        y: blob.minY,
+        w: blob.maxX - blob.minX,
+        h: blob.maxY - blob.minY
+      })
+    }
+
+    // sort biggest blob to top
+    function cmp(a, b) {
+      if (a.pixels > b.pixels) {
+        return -1;
+      } else if (a.pixels < b.pixels) {
+        return 1;
+      }
+      return 0
+    }
+    results.sort(cmp);
+
+    return results;
+  },
+
+  findBlobs3: function(img, thresholds, pixelsThreshold) {
+    let thresholdedImg = self.threshold3(img, thresholds);
+
+    return self.findBlobsBW(thresholdedImg, pixelsThreshold);
+  }
+
+}
+
 // Color sensor. Uses a camera to capture image and extract average RGB values
 function ColorSensor(scene, parent, pos, rot, port, options) {
   var self = this;
@@ -3384,418 +3792,14 @@ function CameraSensor(scene, parent, pos, rot, port, options) {
     return self.grayArray;
   }
 
-  this.img2bin = function(img, type='rgb') {
-    const height = img.length;
-    const width = img[0].length;
-    const channels = 3;
-    let bin;
-
-    if (type == 'gray') {
-      bin = new Uint8Array(width * height);
-    } else {
-      bin = new Uint8Array(width * height * channels);
-    }
-
-    for (let y=0; y<height; y++) {
-      for (let x=0; x<width; x++) {
-        if (type == 'gray') {
-          bin[y * width + x] = img[y][x];
-        } else if (type == 'hsv') {
-          bin[y * width * channels + x * channels + 0] = img[y][x][0] / 2;
-          bin[y * width * channels + x * channels + 1] = img[y][x][1];
-          bin[y * width * channels + x * channels + 2] = img[y][x][2];
-        } else {
-          for (let c=0; c<channels; c++) {
-            bin[y * width * channels + x * channels + c] = img[y][x][c];
-          }
-        }
-      }
-    }
-
-    return bin;
-  };
-
-  this.extractChannel = function(img, channel) {
-    const height = img.length;
-    const width = img[0].length;
-    const out = [];
-
-    for (let y=0; y<height; y++) {
-      let row = [];
-      for (let x=0; x<width; x++) {
-        row.push(img[y][x][channel]);
-      }
-      out.push(row);
-    }
-
-    return out;
-  }
-
-  this.crop = function(img, startX, startY, w, h) {
-    const out = [];
-
-    for (let y=0; y<h; y++) {
-      let row = [];
-      for (let x=0; x<w; x++) {
-        if (Array.isArray(img[y + startY][x + startX])) {
-          let pixel = [];
-          let channels = img[y + startY][x + startX].length;
-          for (let c=0; c<channels; c++) {
-            pixel.push(img[y + startY][x + startX][c]);
-          }
-          row.push(pixel);
-        } else {
-          row.push(img[y + startY][x + startX]);
-        }
-      }
-      out.push(row);
-    }
-
-    return out;
-  }
-
-  this.scaleNearest = function(img, outW, outH) {
-    const inH = img.length;
-    const inW = img[0].length;
-    const out = [];
-
-    for (let y=0; y<outH; y++) {
-      let row = [];
-      for (let x=0; x<outW; x++) {
-        let idx = Math.round(x * inW / outW);
-        let idy = Math.round(y * inH / outH);
-
-        if (Array.isArray(img[0][0])) {
-          let channels = img[0][0].length;
-
-          let pixel = [];
-          for (let c=0; c<channels; c++) {
-            pixel.push(img[idy][idx][c]);
-          }
-          row.push(pixel);
-        } else {
-          row.push(img[idy][idx]);
-        }
-      }
-      out.push(row);
-    }
-
-    return out;
-  }
-
-  this.scaleBilinear = function(img, outW, outH) {
-    const inH = img.length;
-    const inW = img[0].length;
-    const out = [];
-
-    for (let y=0; y<outH; y++) {
-      let row = [];
-      for (let x=0; x<outW; x++) {
-        let idx = x * inW / outW;
-        let idy = y * inH / outH;
-
-        let idx1 = Math.floor(idx);
-        let idx2 = Math.min(Math.ceil(idx), inW - 1);
-        let idy1 = Math.floor(idy);
-        let idy2 = Math.min(Math.ceil(idy), inH - 1);
-        let dx = idx2 - idx1;
-        let dy = idy2 - idy1;
-
-        let q11 = img[idy1][idx1];
-        let q12 = img[idy2][idx1];
-        let q21 = img[idy1][idx2];
-        let q22 = img[idy2][idx2];
-
-        if (Array.isArray(img[0][0])) {
-          let channels = img[0][0].length;
-
-          let pixel = [];
-          for (let c=0; c<channels; c++) {
-            let r1, r2;
-            if (dx == 0) {
-              r1 = q11[c];
-              r2 = q12[c];
-            } else {
-              r1 = ((idx2 - idx) / dx) * q11[c] + ((idx - idx1) / dx) * q21[c];
-              r2 = ((idx2 - idx) / dx) * q12[c] + ((idx - idx1) / dx) * q22[c];
-            }
-
-            if (dy == 0) {
-              pixel.push(r1);
-            } else {
-              pixel.push(((idy2 - idy) / dy) * r1 + ((idy - idy1) / dy) * r2);
-            }
-          }
-          row.push(pixel);
-        } else {
-          let r1, r2;
-          if (dx == 0) {
-            r1 = q11;
-            r2 = q12;
-          } else {
-            r1 = ((idx2 - idx) / dx) * q11 + ((idx - idx1) / dx) * q21;
-            r2 = ((idx2 - idx) / dx) * q12 + ((idx - idx1) / dx) * q22;
-          }
-
-          if (dy == 0) {
-            row.push(r1);
-          } else {
-            row.push(((idy2 - idy) / dy) * r1 + ((idy - idy1) / dy) * r2);
-          }
-        }
-      }
-      out.push(row);
-    }
-
-    return out;
-  }
-
-  this.scale = function(img, outW, outH, method='nearest') {
-    if (method == 'bilinear') {
-      return this.scaleBilinear(img, outW, outH);
-    } else {
-      return this.scaleNearest(img, outW, outH);
-    }
-  }
-
-  this.flatten = function(img) {
-    const out = [];
-
-    for (let row of img) {
-      for (let pixel of row) {
-        if (Array.isArray(pixel)) {
-          for (let c of pixel) {
-            out.push(c);
-          }
-        } else {
-          out.push(pixel);
-        }
-      }
-    }
-    return out;
-  }
-
-  this.normalize = function(img, inMin, inMax, outMin, outMax) {
-    const out = [];
-    const inRange = inMax - inMin;
-    const outRange = outMax - outMin;
-    const outInRatio = outRange / inRange;
-
-    for (let a of img) {
-      if (Array.isArray(a)) {
-        let row = [];
-        for (let b of a) {
-          if (Array.isArray(b)) {
-            let pixel = []
-            for (let c of b) {
-              pixel.push((c - inMin) * outInRatio + outMin);
-            }
-            row.push(pixel);
-          } else {
-            row.push((b - inMin) * outInRatio + outMin);
-          }
-        }
-        out.push(row);
-      } else {
-        out.push((a - inMin) * outInRatio + outMin);
-      }
-    }
-
-    return out;
-  }
-
-  this.threshold3 = function(img, thresholds) {
-    // Img dimensions
-    let height = img.length;
-    let width = img[0].length;
-
-    // bw array for thresholded image
-    let outImg = []
-    for (let y=0; y<height; y++) {
-      let row = [];
-      for (let x=0; x<width; x++) {
-        row.push(0);
-      }
-      outImg.push(row);
-    }
-
-    // check if pixel within threshold
-    for (let y=0; y<height; y++) {
-      for (let x=0; x<width; x++) {
-        if (
-          img[y][x][0] >= thresholds[0] &&
-          img[y][x][0] <= thresholds[1] &&
-          img[y][x][1] >= thresholds[2] &&
-          img[y][x][1] <= thresholds[3] &&
-          img[y][x][2] >= thresholds[4] &&
-          img[y][x][2] <= thresholds[5]
-        ) {
-          outImg[y][x] = 255;
-        }
-      }
-    }
-
-    return outImg;
-  }
-
-  this.findBlobsBW = function(img, pixelsThreshold) {
-    function combineBlobsList(blobsList) {
-      let keys = Object.keys(blobsList).map(x=>parseInt(x)).sort();
-
-      function cmp(a, b) {
-          if (a < b) {
-              return -1;
-          } else if (a > b) {
-              return 1;
-          }
-          return 0;
-      }
-      keys.sort(cmp);
-
-      for (let i=keys.length-1; i>0; i--) {
-        let key = keys[i];
-        for (let j=i-1; j>=0; j--) {
-          if (blobsList[keys[j]].includes(key)) {
-            for (let k of blobsList[key]) {
-              if (! blobsList[keys[j]].includes(k)) {
-                blobsList[keys[j]].push(k);
-              }
-            }
-            delete blobsList[key];
-            break;
-          }
-        }
-      }
-
-      for (let i in blobsList) {
-        blobsList[i] = [...new Set(blobsList[i])];
-      }
-    }
-
-    // Img dimensions
-    let height = img.length;
-    let width = img[0].length;
-
-    // array to record pixel groupings
-    let groupings = [];
-    for (let y=0; y<height; y++) {
-      let row = [];
-      for (let x=0; x<width; x++) {
-        row.push(0);
-      }
-      groupings.push(row);
-    }
-
-    // check if pixel within threshold
-    let blobsList = {};
-    let next_group = 1;
-    for (let y=0; y<height; y++) {
-      for (let x=0; x<width; x++) {
-        if (img[y][x] === 255) {
-          let left = 0;
-          let top = 0;
-          if (x != 0) {
-            left = groupings[y][x-1];
-          }
-          if (y != 0) {
-            top = groupings[y-1][x];
-          }
-
-          if (left == 0 && top == 0) {
-            groupings[y][x] = next_group;
-            blobsList[next_group] = [next_group];
-            next_group++;
-          } else if (left != 0 && top != 0) {
-            groupings[y][x] = left;
-            blobsList[Math.min(left, top)].push(Math.max(left, top));
-          } else {
-            groupings[y][x] = Math.max(left, top);
-          }
-        }
-      }
-    }
-    // console.log(blobsList);
-
-    // combine blobs list
-    combineBlobsList(blobsList);
-
-    // process blobs
-    blobs = []
-    for (let b in blobsList) {
-      blobs.push({
-        groups: blobsList[b],
-        count: 0,
-        sumX: 0,
-        sumY: 0,
-        minX: width - 1,
-        maxX: 0,
-        minY: height - 1,
-        maxY: 0
-      })
-    }
-
-    for (let y=0; y<height; y++) {
-      for (let x=0; x<width; x++) {
-        for (let blob of blobs) {
-          if (blob.groups.includes(groupings[y][x])) {
-            blob.count++;
-            blob.sumX += x;
-            blob.sumY += y;
-            blob.minX = Math.min(blob.minX, x)
-            blob.maxX = Math.max(blob.maxX, x)
-            blob.minY = Math.min(blob.minY, y)
-            blob.maxY = Math.max(blob.maxY, y)
-            break;
-          }
-        }
-      }
-    }
-
-    // Result
-    results = [];
-    for (let k in blobs) {
-      let blob = blobs[k];
-      if (blob.count < pixelsThreshold) {
-        continue;
-      }
-      results.push({
-        pixels: blob.count,
-        cx: blob.sumX / blob.count,
-        cy: blob.sumY / blob.count,
-        x: blob.minX,
-        y: blob.minY,
-        w: blob.maxX - blob.minX,
-        h: blob.maxY - blob.minY
-      })
-    }
-
-    // sort biggest blob to top
-    function cmp(a, b) {
-      if (a.pixels > b.pixels) {
-        return -1;
-      } else if (a.pixels < b.pixels) {
-        return 1;
-      }
-      return 0
-    }
-    results.sort(cmp);
-
-    return results;
-  }
-
-  this.findBlobs3 = function(img, thresholds, pixelsThreshold) {
-    let thresholdedImg = self.threshold3(img, thresholds);
-
-    return self.findBlobsBW(thresholdedImg, pixelsThreshold);
-  }
-
+  // Deprecated, use findBlobs3 instead
   this.findBlobs = function(thresholds, pixelsThreshold) {
     // generate hsv if needed
     if (self.hsvExpired) {
       self.genHSV();
     }
 
-    return self.findBlobsHSV(self.hsvArray, thresholds, pixelsThreshold);
+    return MV.findBlobs3(self.hsvArray, thresholds, pixelsThreshold);
   };
 
   this.saveImage = function(type) {

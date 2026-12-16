@@ -161,33 +161,6 @@ class CameraSensor:
   def find_blobs(self, thresholds, pixels_threshold=10):
     return self.sensor.findBlobs(thresholds, pixels_threshold)
 
-  def find_blobs_3(self, img, thresholds, pixels_threshold=10):
-    return self.sensor.findBlobs3(img, thresholds, pixels_threshold)
-
-  def find_blobs_BW(self, img, pixels_threshold=10):
-    return self.sensor.findBlobsBW(img, pixels_threshold)
-
-  def threshold3(self, img, thresholds):
-    return self.sensor.threshold3(img, thresholds)
-
-  def extract_channel(self, img, channel):
-    return self.sensor.extractChannel(img, channel)
-
-  def crop(self, img, x, y, width, height):
-    return self.sensor.crop(img, x, y, width, height)
-
-  def scale(self, img, outW, outH, method='nearest'):
-    return self.sensor.scale(img, outW, outH, method)
-
-  def img2bin(self, img, type):
-    return self.sensor.img2bin(img, type)
-
-  def flatten(self, img):
-    return self.sensor.flatten(img)
-
-  def normalize(self, img, inMin, inMax, outMin, outMax):
-    return self.sensor.normalize(img, inMin, inMax, outMin, outMax)
-
 class LidarSensor:
   _DRIVER_NAME = 'virtual-lidar'
 
@@ -197,3 +170,33 @@ class LidarSensor:
   def get_distances(self):
     time.sleep(SENSOR_DELAY)
     return self.sensor.distances()
+
+# Machine vision functions
+mv = simPython.MachineVision()
+
+def mv_find_blobs_3(img, thresholds, pixels_threshold=10):
+  return mv.findBlobs3(img, thresholds, pixels_threshold)
+
+def mv_find_blobs_BW(img, pixels_threshold=10):
+  return mv.findBlobsBW(img, pixels_threshold)
+
+def mv_threshold3(img, thresholds):
+  return mv.threshold3(img, thresholds)
+
+def mv_extract_channel(img, channel):
+  return mv.extractChannel(img, channel)
+
+def mv_crop(img, x, y, width, height):
+  return mv.crop(img, x, y, width, height)
+
+def mv_scale(img, outW, outH, method='nearest'):
+  return mv.scale(img, outW, outH, method)
+
+def mv_img2bin(img, type):
+  return mv.img2bin(img, type)
+
+def mv_flatten(img):
+  return mv.flatten(img)
+
+def mv_normalize(img, inMin, inMax, outMin, outMax):
+  return mv.normalize(img, inMin, inMax, outMin, outMax)
