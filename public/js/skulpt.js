@@ -18,6 +18,7 @@ var skulpt = new function() {
     './pybricks/robotics.py': 'pybricks/robotics.py?v=bf287d71',
     './ev3dev2/Training_Wheels.py': 'ev3dev2/Training_Wheels.py?v=ad06cf56',
     './nn.py': 'python/nn.py?v=ad06cf56',
+    './gearsbot.py': 'python/gearsbot.py?v=ad06cf56',
     './json.js': 'python/json.js?v=ad06cf56',
   };
   this.preloadedLibs = {};

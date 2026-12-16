@@ -1671,6 +1671,27 @@ let MSGS = {
   '#blk-img_to_binary_tooltip#': {
     en: 'Convert the image to binary format, suitable for writing to a file. Returns a Bytes object.',
   },
+  '#blk-write_to_json_file#': {
+    en: 'download to JSON file',
+  },
+  '#blk-write_to_json_file_tooltip#': {
+    en: 'Write the given object to a JSON file and download it. The object must be serializable to JSON.',
+  },
+  '#blk-with_data#': {
+    en: 'with data',
+  },
+  '#blk-pretty_printed#': {
+    en: 'pretty printed',
+  },
+  '#blk-not_pretty_printed#': {
+    en: 'not pretty printed',
+  },
+  '#blk-write_to_binary_file#': {
+    en: 'download to binary file',
+  },
+  '#blk-write_to_binary_file_tooltip#': {
+    en: 'Write the given object to a binary file and download it. The data must be a Bytes object.',
+  },
   '#blk-tw_fwd#': {
     en: 'Move Forward',
     ko: '앞으로 이동하기',

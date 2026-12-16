@@ -438,6 +438,20 @@
       </value>
     </block>
     <block type="time"></block>
+    <block type="write_to_json_file">
+      <value name="filename">
+        <shadow type="text">
+          <field name="TEXT">data.json</field>
+        </shadow>
+      </value>
+    </block>
+    <block type="write_to_binary_file">
+      <value name="filename">
+        <shadow type="text">
+          <field name="TEXT">data.bin</field>
+        </shadow>
+      </value>
+    </block>
     <block type="exit"></block>
   </category>
   <category name="#blk-logic#" colour="#5b80a5" id="Logic">

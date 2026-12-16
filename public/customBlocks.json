@@ -37,6 +37,57 @@
   "helpUrl": ""
 },
 {
+  "type": "write_to_json_file",
+  "message0": "#blk-write_to_json_file# %1 #blk-with_data# %2 %3",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "filename",
+      "check": "String"
+    },
+    {
+      "type": "input_value",
+      "name": "data"
+    },
+    {
+      "type": "field_dropdown",
+      "name": "pretty",
+      "options": [
+        ["#blk-pretty_printed#", "True"],
+        ["#blk-not_pretty_printed#", "False"]
+      ]
+    }
+  ],
+  "inputsInline": true,
+  "previousStatement": null,
+  "nextStatement": null,
+  "colour": 65,
+  "tooltip": "#blk-write_to_json_file_tooltip#",
+  "helpUrl": ""
+},
+{
+  "type": "write_to_binary_file",
+  "message0": "#blk-write_to_binary_file# %1 #blk-with_data# %2",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "filename",
+      "check": "String"
+    },
+    {
+      "type": "input_value",
+      "name": "data",
+      "check": "Bytes"
+    }
+  ],
+  "inputsInline": true,
+  "previousStatement": null,
+  "nextStatement": null,
+  "colour": 65,
+  "tooltip": "#blk-write_to_binary_file_tooltip#",
+  "helpUrl": ""
+},
+{
   "type": "stop",
   "message0": "#blk-stop_moving_and# %1",
   "args0": [

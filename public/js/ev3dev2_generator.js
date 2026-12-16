@@ -59,6 +59,7 @@ var ev3dev2_generator = new function() {
       'from ev3dev2.sensor import *\n' +
       'from ev3dev2.sensor.lego import *\n' +
       'from ev3dev2.sensor.virtual import *\n' +
+      'from gearsbot import *\n' +
       '\n' +
       '# Create the sensors and motors objects\n' +
       wheelCode +
@@ -607,6 +608,23 @@ var ev3dev2_generator = new function() {
       } else if (dropdown_units == 'MILLISECONDS') {
         code += ' / 1000)\n';
       }
+      return code;
+    },
+
+    'write_to_json_file': function(block) {
+      var value_filename = Blockly.Python.valueToCode(block, 'filename', Blockly.Python.ORDER_ATOMIC);
+      var value_data = Blockly.Python.valueToCode(block, 'data', Blockly.Python.ORDER_ATOMIC);
+      var dropdown_pretty = block.getFieldValue('pretty');
+
+      var code = 'write_to_json_file(' + value_filename + ', ' + value_data + ', ' + dropdown_pretty + ')';
+      return code;
+    },
+
+    'write_to_binary_file': function(block) {
+      var value_filename = Blockly.Python.valueToCode(block, 'filename', Blockly.Python.ORDER_ATOMIC);
+      var value_data = Blockly.Python.valueToCode(block, 'data', Blockly.Python.ORDER_ATOMIC);
+
+      var code = 'write_to_binary_file(' + value_filename + ', ' + value_data + ')';
       return code;
     },
 
