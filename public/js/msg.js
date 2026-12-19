@@ -1605,6 +1605,15 @@ let MSGS = {
     it: 'pixels',
     ko: '픽셀',
   },
+  '#blk-img_find_blobs_1#': {
+    en: 'find blobs from grayscale image',
+  },
+  '#blk-img_find_blobs_1_tooltip#': {
+    en: 'Input must be a grayscale image. Set min/max pixel values (both inclusive). Blobs with less than the specified number of pixels will be filtered out. Returns a list of blobs, each blob is a list of [pixels, centroidX, centroidY, x, y, width, height].',
+  },
+  '#blk-matching_range#': {
+    en: 'matching range:',
+  },
   '#blk-img_find_blobs_3#': {
     en: 'find blobs from image',
   },

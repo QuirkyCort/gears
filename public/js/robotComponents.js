@@ -387,6 +387,36 @@ MV = {
     return out;
   },
 
+  threshold1: function(img, thresholds) {
+    // Img dimensions
+    let height = img.length;
+    let width = img[0].length;
+
+    // bw array for thresholded image
+    let outImg = []
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        row.push(0);
+      }
+      outImg.push(row);
+    }
+
+    // check if pixel within threshold
+    for (let y=0; y<height; y++) {
+      for (let x=0; x<width; x++) {
+        if (
+          img[y][x] >= thresholds[0] &&
+          img[y][x] <= thresholds[1]
+        ) {
+          outImg[y][x] = 255;
+        }
+      }
+    }
+
+    return outImg;
+  },
+
   threshold3: function(img, thresholds) {
     // Img dimensions
     let height = img.length;
@@ -564,6 +594,12 @@ MV = {
     results.sort(cmp);
 
     return results;
+  },
+
+  findBlobs1: function(img, thresholds, pixelsThreshold) {
+    let thresholdedImg = self.threshold1(img, thresholds);
+
+    return self.findBlobsBW(thresholdedImg, pixelsThreshold);
   },
 
   findBlobs3: function(img, thresholds, pixelsThreshold) {

@@ -17,12 +17,12 @@ def write_to_binary_file(filename, data):
 # Machine vision functions
 mv = simPython.MachineVision()
 
+def mv_find_blobs_1(img, thresholds, pixels_threshold=10):
+  return mv.findBlobs1(img, thresholds, pixels_threshold)
+
 def mv_find_blobs_3(img, thresholds, pixels_threshold=10):
   return mv.findBlobs3(img, thresholds, pixels_threshold)
-
-def mv_find_blobs_BW(img, pixels_threshold=10):
-  return mv.findBlobsBW(img, pixels_threshold)
-
+  
 def mv_threshold3(img, thresholds):
   return mv.threshold3(img, thresholds)
 

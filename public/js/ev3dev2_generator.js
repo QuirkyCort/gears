@@ -833,6 +833,16 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
+    'img_find_blobs_1': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var min = Blockly.Python.valueToCode(block, 'min', Blockly.Python.ORDER_ATOMIC);
+      var max = Blockly.Python.valueToCode(block, 'max', Blockly.Python.ORDER_ATOMIC);
+      var pixels_threshold = Blockly.Python.valueToCode(block, 'pixels_threshold', Blockly.Python.ORDER_ATOMIC);
+
+      var code = 'mv_find_blobs_1(' + img + ', (' + min + ', ' + max + '), ' + pixels_threshold + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
     'img_find_blobs_3': function(block) {
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var min1 = Blockly.Python.valueToCode(block, 'min1', Blockly.Python.ORDER_ATOMIC);

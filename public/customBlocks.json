@@ -2890,6 +2890,35 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
+  "type": "img_find_blobs_1",
+  "message0": "#blk-img_find_blobs_1# %1 #blk-matching_range# %2 %3 #blk-and_at_least# %4 #blk-pixels#",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "input_value",
+      "name": "min",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "max",
+      "check": "Number"
+    },
+    {
+      "type": "input_value",
+      "name": "pixels_threshold",
+      "check": "Number"
+    }
+  ],
+  "output": "Array",
+  "colour": 230,
+  "tooltip": "#blk-img_find_blobs_1_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
   "type": "img_find_blobs_3",
   "message0": "#blk-img_find_blobs_3# %1 #blk-matching_1# %2 %3 #blk-2# %4 %5 #blk-3# %6 %7 #blk-and_at_least# %8 #blk-pixels#",
   "args0": [

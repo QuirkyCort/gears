@@ -65,6 +65,23 @@ var $builtinmodule = function(name) {
       return Sk.ffi.remapToPy(results);
     });
 
+    $loc.findBlobs1 = new Sk.builtin.func(function(self, img, threshold, pixels_threshold) {
+      let resultsObj = MV.findBlobs1(Sk.ffi.remapToJs(img), Sk.ffi.remapToJs(threshold), pixels_threshold.v);
+      let results = [];
+      for (let result of resultsObj) {
+        results.push([
+          result.pixels,
+          result.cx,
+          result.cy,
+          result.x,
+          result.y,
+          result.w,
+          result.h
+        ]);
+      }
+      return Sk.ffi.remapToPy(results);
+    });
+
     $loc.findBlobs3 = new Sk.builtin.func(function(self, img, threshold, pixels_threshold) {
       let resultsObj = MV.findBlobs3(Sk.ffi.remapToJs(img), Sk.ffi.remapToJs(threshold), pixels_threshold.v);
       let results = [];
