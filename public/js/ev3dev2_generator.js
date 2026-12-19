@@ -882,6 +882,24 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
+    'img_normalize': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var in_min = Blockly.Python.valueToCode(block, 'in_min', Blockly.Python.ORDER_ATOMIC);
+      var in_max = Blockly.Python.valueToCode(block, 'in_max', Blockly.Python.ORDER_ATOMIC);
+      var out_min = Blockly.Python.valueToCode(block, 'out_min', Blockly.Python.ORDER_ATOMIC);
+      var out_max = Blockly.Python.valueToCode(block, 'out_max', Blockly.Python.ORDER_ATOMIC);
+
+      var code = 'mv_normalize(' + img + ', ' + in_min + ', ' + in_max + ', ' + out_min + ', ' + out_max + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
+    'img_flatten': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+
+      var code = 'mv_flatten(' + img + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
     'img_to_binary': function(block) {
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var dropdown_type = block.getFieldValue('type');
