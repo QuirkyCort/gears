@@ -3052,56 +3052,6 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
-  "type": "img_flatten",
-  "message0": "#blk-img_flatten# %1",
-  "args0": [
-    {
-      "type": "input_value",
-      "name": "img"
-    }
-  ],
-  "inputsInline": true,
-  "output": "Array",
-  "colour": 230,
-  "tooltip": "#blk-img_flatten_tooltip#",
-  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
-},
-{
-  "type": "img_normalize",
-  "message0": "#blk-img_normalize# %1 #blk-from_range# %2 %3 #blk-to_range# %4 %5",
-  "args0": [
-    {
-      "type": "input_value",
-      "name": "img"
-    },
-    {
-      "type": "input_value",
-      "name": "in_min",
-      "check": "Number"
-    },
-    {
-      "type": "input_value",
-      "name": "in_max",
-      "check": "Number"
-    },
-    {
-      "type": "input_value",
-      "name": "out_min",
-      "check": "Number"
-    },
-    {
-      "type": "input_value",
-      "name": "out_max",
-      "check": "Number"
-    }
-  ],
-  "inputsInline": true,
-  "output": "Array",
-  "colour": 230,
-  "tooltip": "#blk-img_normalize_tooltip#",
-  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
-},
-{
   "type": "plotter_init",
   "message0": "#blk-plotter_init# %1 #blk-minY# %2 #blk-maxX# %3 #blk-maxY# %4",
   "args0": [

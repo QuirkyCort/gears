@@ -271,29 +271,6 @@
         </shadow>
       </value>
     </block>
-    <block type="img_normalize">
-      <value name="in_min">
-        <shadow type="math_number">
-          <field name="NUM">0</field>
-        </shadow>
-      </value>
-      <value name="in_max">
-        <shadow type="math_number">
-          <field name="NUM">255</field>
-        </shadow>
-      </value>
-      <value name="out_min">
-        <shadow type="math_number">
-          <field name="NUM">-1</field>
-        </shadow>
-      </value>
-      <value name="out_max">
-        <shadow type="math_number">
-          <field name="NUM">1</field>
-        </shadow>
-      </value>
-    </block>
-    <block type="img_flatten"></block>
     <block type="img_to_binary"></block>
   </category>
   <category name="#blk-sound#" colour="#a5745b" id="Sound">

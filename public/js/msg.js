@@ -1674,24 +1674,6 @@ let MSGS = {
   '#blk-img_to_binary_tooltip#': {
     en: 'Convert the image to binary format, suitable for writing to a file. Returns a Bytes object.',
   },
-  '#blk-img_normalize#': {
-    en: 'normalize image',
-  },
-  '#blk-from_range#': {
-    en: 'from range',
-  },
-  '#blk-to_range#': {
-    en: 'to range',
-  },
-  '#blk-img_normalize_tooltip#': {
-    en: 'Scale each pixel value linearly to the specified range.',
-  },
-  '#blk-img_flatten#': {
-    en: 'flatten image',
-  },
-  '#blk-img_flatten_tooltip#': {
-    en: 'Flatten the image to a 1D array of pixel values.',
-  },
   '#blk-write_to_json_file#': {
     en: 'download to JSON file',
   },
