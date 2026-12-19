@@ -2434,8 +2434,8 @@
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": 65,
-  "tooltip": "",
+  "colour": 120,
+  "tooltip": "#blk-wait_until_tooltip#",
   "helpUrl": ""
 },
 {

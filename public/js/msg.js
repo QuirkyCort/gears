@@ -1455,6 +1455,9 @@ let MSGS = {
     it: 'Aspettare fino a quando',
     ko: '다음 조건까지 기다리기: ',
   },
+  '#blk-wait_until_tooltip#': {
+    en: 'Wait until the condition is true. This is the same as an empty \\"repeat until\\" loop.',
+  },
   '#blk-button#': {
     en: 'button',
     pt: 'botão',
