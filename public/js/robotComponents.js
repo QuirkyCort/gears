@@ -383,13 +383,13 @@ MV = {
       for (let x=0; x<width; x++) {
         let sum = 0;
         for (let k=0; k<size; k++) {
-          let idx = x + k - kernelOffset;
+          let idx = y + k - kernelOffset;
           if (idx < 0) {
             idx = -idx - 1;
-          } else if (idx >= width) {
-            idx = width - (idx - width) - 1;
+          } else if (idx >= height) {
+            idx = height - (idx - height) - 1;
           }
-          sum += hBlur[y][idx] * kernel[k];
+          sum += hBlur[idx][x] * kernel[k];
         }
         row.push(sum / kernelSum);
       }
