@@ -341,6 +341,64 @@ MV = {
     }
   },
 
+  gaussianBlur: function(img, size) {
+    const out = [];
+    const hBlur = [];
+    const height = img.length;
+    const width = img[0].length;
+    let kernel, kernelSum, kernelOffset;
+
+    if (size == 3) {
+      kernel = [1, 2, 1];
+      kernelSum = 4;
+      kernelOffset = 1;
+    } else if (size == 5) {
+      kernel = [1, 4, 6, 4, 1];
+      kernelSum = 16;
+      kernelOffset = 2;
+    }
+
+    // Horizontal blur
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        let sum = 0;
+        for (let k=0; k<size; k++) {
+          let idx = x + k - kernelOffset;
+          if (idx < 0) {
+            idx = -idx - 1;
+          } else if (idx >= width) {
+            idx = width - (idx - width) - 1;
+          }
+          sum += img[y][idx] * kernel[k];
+        }
+        row.push(sum / kernelSum);
+      }
+      hBlur.push(row);
+    }
+
+    // Vertical blur
+    for (let y=0; y<height; y++) {
+      let row = [];
+      for (let x=0; x<width; x++) {
+        let sum = 0;
+        for (let k=0; k<size; k++) {
+          let idx = x + k - kernelOffset;
+          if (idx < 0) {
+            idx = -idx - 1;
+          } else if (idx >= width) {
+            idx = width - (idx - width) - 1;
+          }
+          sum += hBlur[y][idx] * kernel[k];
+        }
+        row.push(sum / kernelSum);
+      }
+      out.push(row);
+    }
+
+    return out;
+  },
+
   flatten: function(img) {
     const out = [];
 
