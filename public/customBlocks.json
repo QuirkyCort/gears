@@ -3056,6 +3056,29 @@
   "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
 },
 {
+  "type": "img_gaussian_blur",
+  "message0": "#blk-img_gaussian_blur# %1 #blk-with_kernel_size# %2",
+  "args0": [
+    {
+      "type": "input_value",
+      "name": "img"
+    },
+    {
+      "type": "field_dropdown",
+      "name": "kernel_size",
+      "options": [
+        ["3", "3"],
+        ["5", "5"]
+      ]
+    }
+  ],
+  "inputsInline": true,
+  "output": "Bytes",
+  "colour": 230,
+  "tooltip": "#blk-img_gaussian_blur_tooltip#",
+  "helpUrl": "https://github.com/QuirkyCort/gears/wiki/Camera-Sensor"
+},
+{
   "type": "img_to_binary",
   "message0": "#blk-img_to_binary# %1 #blk-of_type# %2 #blk-to_binary#",
   "args0": [

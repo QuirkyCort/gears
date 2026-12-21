@@ -358,11 +358,19 @@ MV = {
       kernelOffset = 2;
     }
 
+    let channels = 1;
+    if (Array.isArray(img[0][0])) {
+      channels = img[0][0].length;
+    }
+
     // Horizontal blur
     for (let y=0; y<height; y++) {
       let row = [];
       for (let x=0; x<width; x++) {
         let sum = 0;
+        if (channels > 1) {
+          sum = [0, 0, 0];
+        }
         for (let k=0; k<size; k++) {
           let idx = x + k - kernelOffset;
           if (idx < 0) {
@@ -370,9 +378,23 @@ MV = {
           } else if (idx >= width) {
             idx = width - (idx - width) - 1;
           }
-          sum += img[y][idx] * kernel[k];
+          if (channels > 1) {
+            for (let c=0; c<channels; c++) {
+              sum[c] += img[y][idx][c] * kernel[k];
+            }
+          } else {
+            sum += img[y][idx] * kernel[k];
+          }
         }
-        row.push(sum / kernelSum);
+        if (channels > 1) {
+          let pixel = [];
+          for (let c=0; c<channels; c++) {
+            pixel.push(sum[c] / kernelSum);
+          }
+          row.push(pixel);
+        } else {
+          row.push(sum / kernelSum);
+        }
       }
       hBlur.push(row);
     }
@@ -382,6 +404,9 @@ MV = {
       let row = [];
       for (let x=0; x<width; x++) {
         let sum = 0;
+        if (channels > 1) {
+          sum = [0, 0, 0];
+        }
         for (let k=0; k<size; k++) {
           let idx = y + k - kernelOffset;
           if (idx < 0) {
@@ -389,9 +414,23 @@ MV = {
           } else if (idx >= height) {
             idx = height - (idx - height) - 1;
           }
-          sum += hBlur[idx][x] * kernel[k];
+          if (channels > 1) {
+            for (let c=0; c<channels; c++) {
+              sum[c] += hBlur[idx][x][c] * kernel[k];
+            }
+          } else {
+            sum += hBlur[idx][x] * kernel[k];
+          }
         }
-        row.push(sum / kernelSum);
+        if (channels > 1) {
+          let pixel = [];
+          for (let c=0; c<channels; c++) {
+            pixel.push(sum[c] / kernelSum);
+          }
+          row.push(pixel);
+        } else {
+          row.push(sum / kernelSum);
+        }
       }
       out.push(row);
     }

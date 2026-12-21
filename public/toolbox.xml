@@ -234,6 +234,7 @@
         </shadow>
       </value>
     </block>
+    <block type="img_gaussian_blur"></block>
     <block type="img_find_blobs_1">
       <value name="min">
         <shadow type="math_number">

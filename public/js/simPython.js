@@ -122,12 +122,17 @@ var $builtinmodule = function(name) {
     $loc.crop = new Sk.builtin.func(function(self, img, startX, startY, w, h) {
       let resultsObj = MV.crop(Sk.ffi.remapToJs(img), startX.v, startY.v, w.v, h.v);
       return Sk.ffi.remapToPy(resultsObj);
-    });    
+    });
 
     $loc.scale = new Sk.builtin.func(function(self, img, outW, outH, method) {
       let resultsObj = MV.scale(Sk.ffi.remapToJs(img), outW.v, outH.v, method.v);
       return Sk.ffi.remapToPy(resultsObj);
-    });    
+    });
+
+    $loc.gaussianBlur = new Sk.builtin.func(function(self, img, size) {
+      let resultsObj = MV.gaussianBlur(Sk.ffi.remapToJs(img), size.v);
+      return Sk.ffi.remapToPy(resultsObj);
+    });
 
   }, 'MachineVision', []);
 

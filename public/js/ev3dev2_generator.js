@@ -892,6 +892,14 @@ var ev3dev2_generator = new function() {
       return [code, Blockly.Python.ORDER_ATOMIC];
     },
 
+    'img_gaussian_blur': function(block) {
+      var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
+      var kernel_size = block.getFieldValue('kernel_size');
+
+      var code = 'mv_gaussian_blur(' + img + ', ' + kernel_size + ')';
+      return [code, Blockly.Python.ORDER_ATOMIC];
+    },
+
     'img_to_binary': function(block) {
       var img = Blockly.Python.valueToCode(block, 'img', Blockly.Python.ORDER_ATOMIC);
       var dropdown_type = block.getFieldValue('type');

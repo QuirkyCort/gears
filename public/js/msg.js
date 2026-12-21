@@ -1668,8 +1668,14 @@ let MSGS = {
   '#blk-img_extract_channel_tooltip#': {
     en: 'Extract a specific channel from the image (starting from 0).',
   },
-  '#blk-img_extract_channel#': {
-    en: 'extract from image',
+  '#blk-img_gaussian_blur#': {
+    en: 'apply gaussian blur',
+  },
+  '#blk-img_gaussian_blur_tooltip#': {
+    en: 'Apply Gaussian blur to the image. The kernel size determines the amount of blur (...larger equals more blur).',
+  },
+  '#blk-with_kernel_size#': {
+    en: 'with kernel size',
   },
   '#blk-img_to_binary#': {
     en: 'convert image',

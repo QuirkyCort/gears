@@ -43,3 +43,6 @@ def mv_flatten(img):
 
 def mv_normalize(img, inMin, inMax, outMin, outMax):
   return mv.normalize(img, inMin, inMax, outMin, outMax)
+
+def mv_gaussian_blur(img, kernel_size):
+  return mv.gaussianBlur(img, kernel_size)
